@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 아이 영어 학습 유형 - 3분 테스트</title>
+<meta name="description" content="26문항, 3~4분이면 우리 아이에게 맞는 영어 학습 방향을 알려 드려요 · 정선생 영어 교실">
+<meta property="og:title" content="우리 아이 영어 학습 유형 - 3분 테스트">
+<meta property="og:description" content="26문항, 3~4분이면 우리 아이에게 맞는 영어 학습 방향을 알려 드려요 · 정선생 영어 교실">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Jua&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 따뜻하지만 정확한 진단지 — 학생은 편하게 답하고, 교사는 바로 수업에 쓴다
+   IDEA: 인쇄된 학습 유형 진단 리포트 — 문항지를 넘기면 마지막에 결과지가 나온다
+   PICTURE: 문항지 자체, 결과에서는 네 개의 양극 스펙트럼(장 의존↔장 독립 등) 위 내 위치
+   COLOUR and TYPE: 흰 바탕, 깊은 남색 띠, 탠저린 포인트 / Gothic A1 800 + IBM Plex Sans KR
+   LAYOUT: 한 칼럼 문항지(최대 760px), 상단 진행 막대, 결과는 스펙트럼 → 태도 막대 → 피드백 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10142b);--ink:light-dark(#151a33,#eef0fa);--mute:light-dark(#5b6280,#a9afcc);
+--band:light-dark(#23306b,#1a2354);--card:light-dark(#f4f5fa,#181e3d);--line:light-dark(#dfe2ee,#2c3463);
+--acc:#ff7a1a;--accsoft:light-dark(#fff0e4,#3a2a22);--good:light-dark(#2f6fd6,#7fb0ff);--low:light-dark(#d2462e,#ff8a73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Gothic A1",sans-serif;font-weight:800;line-height:1.15;text-wrap:balance;margin:0}
+.top{background:var(--band);color:#fff;padding:22px max(5vw,16px) 54px}
+.top .wrap{max-width:760px;margin:auto}
+.brand{font-size:14px;opacity:.8}
+.top h1{font-size:clamp(28px,5vw,40px);margin:6px 0 8px}
+.top p{margin:0;opacity:.85;max-width:60ch}
+.top .wrap:has(.brandh){text-align:center}
+.top .brandh{margin:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.brandh .l1{font:600 clamp(16px,2.6vw,20px)/1.2 "IBM Plex Sans KR",sans-serif;color:#a9dcff;letter-spacing:.02em;padding:4px 14px;border:1px solid rgba(169,220,255,.45);border-radius:999px}
+.brandh .l2{font:800 clamp(30px,5.6vw,46px)/1.1 "Gothic A1",sans-serif;color:#fff;letter-spacing:-.02em}
+.brandh .l2::after{content:"";display:block;width:56px;height:4px;margin:12px auto 0;border-radius:4px;background:#ffd36b}
+main{max-width:760px;margin:-36px auto 0;padding:0 max(4vw,12px) 60px}
+.sheet{background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -24px rgba(20,30,80,.35);padding:clamp(20px,4vw,40px)}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-size:14px;color:var(--mute)}
+.bar{flex:1;height:8px;background:var(--card);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .35s}
+.sec h2{font-size:clamp(22px,3.4vw,30px);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 22px}
+label.f{display:block;font-weight:600;margin:16px 0 6px}
+input[type=text],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.lk input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.q{padding:18px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q p{margin:0 0 12px;font-weight:500}
+.q p b{color:var(--acc);font-family:"Gothic A1";margin-right:6px}
+.q.miss p{color:var(--low)}
+.lk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px}
+.lk label{position:relative;cursor:pointer}
+.lk input{position:absolute;opacity:0;inset:0}
+.lk span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 2px;border:1.5px solid var(--line);border-radius:12px;font-size:13px;text-align:center;color:var(--mute);line-height:1.25;transition:background .15s,border-color .15s}
+.lk span em{font-style:normal;font-family:"Gothic A1";font-weight:800;font-size:17px;color:var(--ink)}
+.lk input:checked+span{background:var(--band);border-color:var(--band);color:#fff}
+.lk input:checked+span em{color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;border-radius:12px;padding:12px 22px;min-height:48px;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+button.pri{background:var(--band);border-color:var(--band);color:#fff;border-radius:999px;padding:12px 26px;font-weight:600;letter-spacing:-.01em;box-shadow:0 6px 14px -8px rgba(35,48,107,.6)}
+button.pri:hover{filter:brightness(1.12)}
+button.ghost{border:0;background:none;color:var(--mute);padding:12px 6px}
+.err{color:var(--low);font-size:14px;margin:12px 0 0;min-height:1.4em}
+.note{font-size:13.5px;color:var(--mute);margin-top:18px}
+.chip{display:inline-block;font-size:13px;font-weight:600;background:var(--accsoft);color:var(--acc);border-radius:20px;padding:3px 11px;margin-bottom:10px}
+/* result */
+.rhead{border-bottom-color:var(--line)!important;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.rhead small{display:block;color:var(--mute);font-size:14px}
+.type{font-size:clamp(26px,4.6vw,40px)}
+.type span{color:var(--acc)}
+.spec{display:grid;gap:22px}
+.sp h4{margin:0 0 8px;font:800 15px "Gothic A1";color:var(--mute)}
+.sp .ends{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;margin-bottom:6px}
+.sp .ends span.on{color:var(--acc)}
+.trk{position:relative;height:18px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.trk i{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.trk b{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--line)}
+.sp .verdict{font-size:14px;color:var(--mute);margin-top:8px}
+.sc{display:grid;gap:12px}
+.sc div{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.sc .m{height:12px;background:var(--card);border-radius:9px;overflow:hidden}
+.sc .m i{display:block;height:100%;border-radius:9px}
+.sc b{text-align:right;font-family:"Gothic A1";white-space:nowrap}
+.blk{margin-top:32px}
+.blk h3{font-size:21px;margin-bottom:12px}
+.fb{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.fb h4{margin:0 0 6px;font-size:16.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.t-h{background:light-dark(#e3edff,#1f3466);color:var(--good)}.t-m{background:var(--accsoft);color:var(--acc)}.t-l{background:light-dark(#fde6e1,#4a2421);color:var(--low)}
+.fb p{margin:0 0 8px}
+.fb ul{margin:0 0 6px;padding-left:1.2em}
+.fb li{margin:3px 0}
+.fb .tch{font-size:14px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px;margin:8px 0 0}
+.plan{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.plan li{counter-increment:p;background:var(--band);color:#fff;border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.plan li::before{content:counter(p);position:absolute;left:16px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#1b0f04;font:800 15px/28px "Gothic A1";text-align:center}
+.plan small{display:block;opacity:.75;font-size:13px}
+.open dt{font-weight:600;margin-top:10px}.open dd{margin:2px 0 0;color:var(--mute);white-space:pre-wrap}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.lk{max-width:none}.sc div{grid-template-columns:6em minmax(0,1fr) 2.6em}.sp .ends{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.bar i,.lk span{transition:none}}
+.spec{gap:44px}.sp{padding:20px 22px;border:1px solid var(--line);border-radius:16px}
+.sp h4{font-size:16px;margin-bottom:14px}.sp .ends{font-size:16.5px;margin-bottom:12px}.sp .verdict{margin-top:14px;font-size:15px}
+.nk{color:var(--deep);font-weight:600}
+[data-c=fd]{--tint:light-dark(#eaf6ff,#15283a);--edge:light-dark(#cfe8fb,#2a4560);--main:light-dark(#5aa9e6,#6db7ee);--deep:light-dark(#2f7fb8,#9fd2f5)}
+[data-c=ri]{--tint:light-dark(#e9f8f1,#14302a);--edge:light-dark(#c8ecdb,#285446);--main:light-dark(#4cc39a,#5fcfa7);--deep:light-dark(#23855f,#a4e8cc)}
+[data-c=at]{--tint:light-dark(#fff1e8,#3a2a20);--edge:light-dark(#fbd9c4,#5e4334);--main:light-dark(#f4a26b,#f2ad7d);--deep:light-dark(#c0652c,#ffc9a3)}
+[data-c=lr]{--tint:light-dark(#f3efff,#251f3d);--edge:light-dark(#e0d7fb,#3e3566);--main:light-dark(#9b86e3,#ab99ec);--deep:light-dark(#6a52c2,#cfc3f7)}
+.sp[data-c]{background:var(--tint);border-color:var(--edge)}
+.sp[data-c] .trk{background:light-dark(#ffffffcc,#00000033);border-color:var(--edge)}
+.sp[data-c] .trk i{background:var(--main)}
+.sp[data-c] .trk b{background:var(--edge)}
+.sp[data-c] .ends span.on{color:var(--deep)}
+.sp[data-c] h4{color:var(--deep)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:var(--tint);color:var(--deep);border:1px solid var(--edge);border-radius:20px;padding:4px 12px;font-weight:600;font-size:15px}
+.card[data-c]{border-color:var(--edge)}
+.card[data-c] h3 span{color:var(--deep)}
+.card[data-c] .tend,.card[data-c] .dir{border-left:4px solid var(--main);padding-left:12px}
+.card[data-c] .pc>div{background:var(--tint)}
+.card[data-c] .one{margin:4px 0 14px;font-size:15.5px}.one b{color:var(--deep);margin-right:6px}
+.balnote{background:light-dark(#fff8e1,#3a321a);border:1px solid light-dark(#f6e2a6,#5e5128);border-radius:20px;padding:30px 34px;margin:10px 0 52px}
+.balnote b{display:block;font:800 21px/1.4 "Gothic A1";color:light-dark(#8a6512,#ffe2a0);margin-bottom:18px}
+.balnote p{margin:0 0 14px;font-size:16.5px;line-height:1.9}.balnote p:last-child{margin:0}
+.balnote strong{color:light-dark(#8a6512,#ffe2a0);background:linear-gradient(transparent 60%,light-dark(#ffe08a,#6b5a20) 60%)}
+.card[data-c] .tend{margin-bottom:12px}
+.dir li{margin:7px 0;line-height:1.6}
+.fguide{font-weight:600;font-size:16.5px;margin:0 0 22px;color:var(--ink)}
+.folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 30px;margin:12px 0 20px;padding-top:20px}
+.folder{position:relative;cursor:pointer;text-align:left;background:var(--tint);border:2px solid var(--edge);border-radius:6px 22px 22px 22px;padding:30px 24px 20px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;color:var(--deep);box-shadow:0 12px 24px -18px var(--main);transition:transform .18s,box-shadow .18s,background .18s}
+.folder::before{content:"";position:absolute;left:-2px;top:-18px;width:44%;height:18px;background:var(--tint);border:2px solid var(--edge);border-bottom:0;border-radius:14px 14px 0 0;transition:background .18s}
+.folder small{align-self:flex-start;font-size:14px;font-weight:600;background:light-dark(#ffffff,#0f1424);border:1px solid var(--edge);border-radius:999px;padding:4px 12px;line-height:1.3}
+.folder b{font:800 clamp(24px,4.4vw,36px)/1.2 "Gothic A1";word-break:keep-all;margin-bottom:auto;padding-top:24px}
+.folder small{order:-1}
+.folder em{font-style:normal;margin-top:18px;width:100%;display:flex;justify-content:space-between;align-items:center;white-space:nowrap;font-size:14px;font-weight:600;background:light-dark(#ffffffb3,#0000002e);border:1px solid var(--edge);border-radius:10px;padding:8px 14px;line-height:1.3}
+.folder:hover,.folder:focus-visible{transform:translateY(-4px);box-shadow:0 18px 28px -16px var(--main)}
+.folder:hover em{background:var(--main);color:#fff;border-color:var(--main)}
+.back{margin:0 0 10px;color:var(--mute);font-weight:600}
+.fsub{margin:0 0 4px;font-size:14px;color:var(--mute)}
+.fcard{padding:26px 26px 18px}
+.fcard h3{font-size:28px}
+.fcard .one{font-size:16.5px;background:var(--tint);border-radius:12px;padding:12px 14px;margin:10px 0 18px}
+.fcard .tend p{font-size:16.5px;line-height:1.75}
+.fcard .dir ul{padding-left:0;list-style:none}
+.fcard .dir li{font-size:16.5px;line-height:1.75;margin:0;padding:12px 0 12px 22px;border-top:1px dashed var(--edge);position:relative}
+.fcard .dir li:first-child{border-top:0}
+.fcard .dir li::before{content:"";position:absolute;left:4px;top:23px;width:8px;height:8px;border-radius:50%;background:var(--main)}
+.fnav{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--edge);margin-top:16px;padding-top:6px;flex-wrap:wrap}
+.fnav .ghost{color:var(--deep);font-weight:600}
+.fcount{font-size:14px;color:var(--mute)}
+@media(max-width:480px){.balnote{padding:22px 20px}.folders{gap:34px 12px}.folder{min-height:210px;padding:24px 14px 14px}.folder em{font-size:13px;padding:7px 10px}}
+@media(max-width:700px){.fcard{padding:20px 16px 12px}}
+@media(prefers-reduced-motion:reduce){.folder{transition:none}}
+.bdt{background:var(--tint);color:var(--deep)}
+.rtabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin:0 0 24px;overflow:hidden}
+.rtabs button{flex:1 1 0;min-width:0;border:0;border-radius:0;background:none;color:var(--mute);padding:12px 14px;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.rtabs button.on{color:var(--ink);border-bottom-color:light-dark(#5aa9e6,#6db7ee)}
+.ph{font-size:clamp(26px,4.4vw,36px);margin:12px 0 14px}
+.rpage .lead{margin-bottom:34px;font-size:17px}
+.bdt{font:600 12.5px "IBM Plex Sans KR";background:var(--accsoft);color:var(--acc);border-radius:20px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+button.link2{border:0;background:none;color:var(--mute);text-decoration:underline;font-weight:500;font-size:14.5px}
+.rnav{border-top:1px solid var(--line);padding-top:20px}
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.pc>div{border-radius:12px;padding:12px 14px;background:var(--card)}
+.pc h5,.dir h5,.tend h5{margin:0 0 6px;font:800 14.5px "Gothic A1"}
+.pc .pro h5{color:var(--good)}.pc .con h5{color:var(--low)}
+.pc ul,.dir ul{margin:0;padding-left:1.15em}.pc li,.dir li{margin:3px 0;font-size:15px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.card h3{font-size:24px;margin:0 0 4px}.card h3 span{color:var(--acc)}
+.card .sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.tend p{margin:0}
+.dir{margin-top:12px}
+.gtip{margin-top:10px;background:var(--accsoft);border-radius:12px;padding:10px 14px;font-size:15px}
+.intro{background:var(--card);border-radius:14px;padding:16px 18px;margin:0 0 8px}
+.intro{padding:20px 22px}.intro p{margin:0 0 6px;font-size:16.5px}.intro p:last-child{margin:0}
+.intro .big{font:800 19px/1.4 "Gothic A1";margin-bottom:14px}
+.facts{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts li{background:var(--bg);border-radius:12px;padding:10px 8px;text-align:center;border:1px solid var(--line)}
+.facts b{display:block;font:800 18px "Gothic A1";color:var(--acc)}.facts span{font-size:13px;color:var(--mute)}
+.opt{margin-top:26px;background:light-dark(#eaf6ff,#16283a);border:1px solid light-dark(#cfe8fb,#2a4560);border-radius:20px;padding:18px 20px 8px;font-family:"Jua","IBM Plex Sans KR",sans-serif}
+.opth{margin:0 0 4px;color:light-dark(#3d8fc9,#9fd2f5);font-size:18px}
+.opt .q{border-top:1px dashed light-dark(#cfe5f6,#2c4862);padding:14px 0}
+.opt .q:first-of-type{border-top:0}
+.opt .q p{font-weight:400;font-size:17px;color:light-dark(#35556e,#d3e6f5);margin-bottom:10px}
+.opt .lk{max-width:520px;gap:8px}
+.opt .lk span{min-height:46px;border-radius:23px;border-color:light-dark(#cbe4f7,#335572);background:light-dark(#ffffff,#122131);color:light-dark(#5a7a92,#b6cee0)}
+.opt .lk span em{font:400 17px "Jua",sans-serif;color:inherit}
+.opt .lk input:checked+span{background:light-dark(#fff3c9,#4a3f1c);border-color:light-dark(#f5d77a,#8a7432);color:light-dark(#8a6512,#ffe9a8)}
+.opt .lk input:checked+span em{color:inherit}
+button.link{border:0;background:none;color:light-dark(#6fa3c8,#8dbbdb);text-decoration:underline;padding:8px 0;min-height:44px;font:400 15px "Jua",sans-serif}
+@media(max-width:600px){.pc{grid-template-columns:minmax(0,1fr)}}
+.rhead{padding-bottom:26px!important;margin-bottom:36px!important}
+.rhead small{margin-bottom:12px}
+.rhead .type{line-height:1.25}
+.rhead .chips{margin-top:20px;gap:10px}
+.chips span{padding:6px 14px}
+.term{font:500 13px "IBM Plex Sans KR",sans-serif;color:var(--mute);margin-left:6px}
+/* 상세 카드: 영역 분리 */
+.fcard .real{padding:22px 22px 18px;margin:0 0 22px;border-radius:16px;background:light-dark(#fff6f3,#33211d);border:1px solid light-dark(#f7d9cf,#5a3a32)}
+.fcard .real h5{font-size:17px;margin:0 0 12px;padding-bottom:12px;border-bottom:2px solid light-dark(#fbe6de,#4a2f29);color:light-dark(#b4532f,#ffb79c)}
+.rnote{margin:0 0 6px;font-size:15px;color:var(--mute)}.rnote b{color:light-dark(#b4532f,#ffb79c)}
+.fcard .real ul{list-style:none;padding:0;margin:0}
+.fcard .real li{position:relative;padding:12px 0 12px 24px;font-size:16.5px;line-height:1.75;border-top:1px dashed light-dark(#f7d9cf,#5a3a32)}
+.fcard .real li:first-child{border-top:0}
+.fcard .real li::before{content:"";position:absolute;left:4px;top:23px;width:10px;height:2px;background:light-dark(#e08a68,#ffb79c)}
+.fcard{padding:34px 32px 22px}
+.fcard .fsub{margin:0 0 10px}
+.fcard h3{font-size:30px;margin:0 0 24px}
+.fcard .one{margin:0 0 22px;padding:18px 20px;border-radius:16px;font-size:16.5px;line-height:1.75}
+.fcard .one b{display:block;margin:0 0 6px;font:800 15px "Gothic A1"}
+.fcard .tend,.fcard .dir{border-left:0!important;padding:22px 22px 20px!important;margin:0 0 22px!important;border:1px solid var(--edge)!important;border-radius:16px;background:var(--bg)}
+.fcard .tend h5,.fcard .dir h5{font-size:17px;margin:0 0 14px;padding-bottom:12px;border-bottom:2px solid var(--tint);display:flex;align-items:center;gap:8px;color:var(--deep)}
+.fcard .tend p{line-height:1.85}
+.fcard .dir li{padding:16px 0 16px 24px}
+.fcard .dir li::before{top:27px}
+.fnav{margin-top:8px;padding-top:12px}
+@media(max-width:480px){.fcard{padding:24px 16px 14px}.fcard .tend,.fcard .dir{padding:18px 16px!important}}
+.ovcard{background:linear-gradient(160deg,light-dark(#eef7ff,#17263a),light-dark(#f6f1ff,#221d3a));border:1px solid light-dark(#d6e6fb,#2f3e5c);border-radius:22px;padding:30px 30px 26px;margin:6px 0 24px}
+.ovcard>small{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;color:var(--mute)}
+.ovcard h3{font-size:clamp(30px,5vw,40px);margin:14px 0 8px;color:var(--band)}
+.ovone{font-weight:600;font-size:17px;margin:0 0 26px}
+.axis{background:var(--bg);border-radius:16px;padding:18px 18px 16px;margin-bottom:22px}
+.axl{display:flex;justify-content:space-between;font-weight:700;font-size:14.5px;margin-bottom:10px}.axl span:nth-child(2){color:var(--mute);font-weight:500}
+.axt{position:relative;height:14px;border-radius:9px;background:linear-gradient(90deg,light-dark(#9fc6ef,#4d79a8),light-dark(#e9e5f7,#343054) 50%,light-dark(#f6b98f,#a8673f))}
+.axt i{position:absolute;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--band);border:4px solid var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.axs{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.axs span{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--tint);color:var(--deep);border:1px solid var(--edge)}
+.ovt{font-size:16.5px;line-height:1.85;margin:0}
+.age{margin:14px 0 0;background:var(--bg);border-radius:12px;padding:12px 16px;font-size:15.5px}
+.axinfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 28px}
+.axinfo div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.65}
+.axinfo b{display:block;font:800 16px "Gothic A1";margin-bottom:4px}.axinfo small{display:block;margin-top:8px;color:var(--mute);font-size:13px}
+.cbox,.recbox{border-radius:18px;padding:24px 24px 18px;margin:0 0 26px}
+.cbox{background:light-dark(#fff8e1,#3a321a);border:1px solid light-dark(#f6e2a6,#5e5128)}
+.cbox h4,.recbox h4{margin:0 0 14px;font:800 18px "Gothic A1"}
+.cbox div{padding:12px 0;border-top:1px dashed light-dark(#f0d98f,#5e5128)}.cbox div:first-of-type{border-top:0;padding-top:0}
+.cbox b{color:light-dark(#8a6512,#ffe2a0)}.cbox p{margin:6px 0 0;line-height:1.8}
+.recbox{background:var(--card)}
+.recbox ol{margin:0;padding:0;list-style:none;counter-reset:r}
+.recbox li{counter-increment:r;position:relative;padding:14px 0 14px 46px;font-size:16.5px;line-height:1.7;border-top:1px solid var(--line)}
+.recbox li:first-child{border-top:0}
+.recbox li::before{content:counter(r);position:absolute;left:0;top:13px;width:30px;height:30px;border-radius:50%;background:var(--band);color:#fff;font:800 15px/30px "Gothic A1";text-align:center}
+@media(max-width:600px){.axinfo{grid-template-columns:minmax(0,1fr)}.ovcard{padding:22px 18px}.rtabs button{font-size:14px;padding:12px 4px}}
+.top{padding-top:40px;padding-bottom:78px}
+.top .brandh{gap:16px;margin:0}
+.brandh .l2::after{margin-top:20px}
+main{margin-top:-40px}
+.rtabs{background:var(--card);border:1px solid var(--line)!important;border-radius:16px;padding:6px;gap:6px!important;margin:0 0 30px!important}
+.rtabs button{border:0!important;margin:0!important;border-radius:11px!important;padding:12px 6px!important;color:var(--mute);font-weight:600;transition:background .15s,color .15s}
+.rtabs button:hover{color:var(--ink);background:var(--bg)}
+.rtabs button.on{background:var(--band)!important;color:#fff!important;box-shadow:0 6px 14px -8px rgba(35,48,107,.7)}
+.brandh .l1{font-size:clamp(20px,3.4vw,27px)!important;padding:8px 24px!important;border-width:1.5px!important;letter-spacing:.03em}
+.top .brandh{gap:22px!important}
+.brandh .l2{letter-spacing:.12em!important;word-spacing:.18em;padding-left:.12em}
+.brandh .l2::after{width:96px!important}
+.brandh .l1{letter-spacing:.07em!important;padding:12px 40px 12px calc(40px + .07em)!important;line-height:1.25!important}
+.brandh .l1{position:relative;border:0!important;border-radius:0!important;background:none!important;padding:10px 26px 10px calc(26px + .07em)!important}
+.brandh .l1::before,.brandh .l1::after{content:"";position:absolute;width:18px;height:18px;border-color:#a9dcff;border-style:solid}
+.brandh .l1::before{left:0;top:0;border-width:3px 0 0 3px;border-radius:4px 0 0 0}
+.brandh .l1::after{right:0;bottom:0;border-width:0 3px 3px 0;border-radius:0 0 4px 0}
+.brandh .l1{font-size:clamp(24px,4.2vw,34px)!important;padding:12px 30px 12px calc(30px + .07em)!important}
+.brandh .l1::before,.brandh .l1::after{width:22px;height:22px}
+@media(max-width:480px){
+ .facts b{font-size:16px;white-space:nowrap}.facts span{font-size:12px;white-space:nowrap}.facts li{padding:10px 4px}
+ .folder b{font-size:21px;padding-top:14px}
+ .folder{min-height:190px}
+ .rtabs button{font-size:13.5px!important;padding:11px 2px!important}
+}
+.mbr{display:none}
+@media(max-width:600px){.mbr{display:inline}.opth{line-height:1.6}}
+.fnav{display:block!important;text-align:center;border-top:1px solid var(--edge);margin-top:8px;padding-top:14px}
+.fcount{display:block;margin-bottom:12px}
+.fbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fbtns button{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;border:1px solid var(--edge);background:var(--tint);color:var(--deep);font-weight:700;font-size:15px;line-height:1.35;min-height:60px;word-break:keep-all}
+.fbtns small{font-size:12px;font-weight:500;opacity:.75}
+.fbtns .fb1{text-align:left;align-items:flex-start}
+.fbtns .fb2{text-align:right;align-items:flex-end}
+.rnav[hidden]{display:none!important}
+.fbtns .fbsum{background:var(--band);border-color:var(--band);color:#fff}
+.praise{border:2px solid light-dark(#cfe5f6,#2c4862);background:light-dark(#f4faff,#14222f);border-radius:18px;padding:26px 26px 20px;margin:0 0 26px}
+.praise h4{margin:0 0 16px;font:800 19px "Gothic A1";color:light-dark(#2f7fb8,#9fd2f5)}
+.praise p{margin:0 0 14px;font-size:16.5px;line-height:1.85}
+.praise p b{color:light-dark(#2f7fb8,#9fd2f5)}
+.pex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.pex>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.6}
+.pex small{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.pex s{color:var(--mute);text-decoration-color:light-dark(#d2462e,#ff8a73)}
+.pex b{color:light-dark(#23855f,#a4e8cc)}
+.pex+p{margin-top:18px}
+@media(max-width:600px){.pex{grid-template-columns:minmax(0,1fr)}.praise{padding:22px 18px 16px}}
+.agree{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-weight:600;font-size:15.5px;line-height:1.55}
+.agree input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--band)}
+.agree small{display:block;margin-top:6px;font-weight:400;font-size:13.5px;color:var(--mute);line-height:1.6}
+.capnote{margin:6px 0 0;text-align:center;background:light-dark(#eef7ff,#17263a);border-radius:12px;padding:14px 16px;font-weight:600;font-size:15.5px;color:light-dark(#2f7fb8,#9fd2f5)}
+.agnote{margin:14px 0 0;font-size:14.5px;line-height:1.7;color:var(--mute)}
+[data-c=an]{--tint:light-dark(#fff0f4,#3a1f29);--edge:light-dark(#f6d3de,#5e3343);--main:light-dark(#e8869f,#f09ab1);--deep:light-dark(#b8496a,#ffc2d2)}
+[data-c=se]{--tint:light-dark(#fff8e1,#3a321a);--edge:light-dark(#f6e2a6,#5e5128);--main:light-dark(#f2c14e,#e8c25e);--deep:light-dark(#8a6512,#ffe2a0)}
+[data-c=mn]{--tint:light-dark(#fff0f4,#3a1f29);--edge:light-dark(#f6d3de,#5e3343);--main:light-dark(#e8869f,#f09ab1);--deep:light-dark(#b8496a,#ffc2d2)}
+.mindsec{margin-top:40px}.mindsec h3{font-size:24px;margin:0 0 8px}
+.mgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mg{background:var(--tint);border:1px solid var(--edge);border-radius:16px;padding:20px 20px 16px}
+.mgh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.mgh b{font:800 17px "Gothic A1";color:var(--deep)}
+.mlv{font:600 13px "IBM Plex Sans KR";border-radius:999px;padding:3px 10px;white-space:nowrap;margin-left:6px}
+.mlv.g{background:light-dark(#e2f5ec,#1d3a30);color:light-dark(#23855f,#a4e8cc)}.mlv.m{background:light-dark(#fff3d6,#3a3218);color:light-dark(#8a6512,#ffe2a0)}.mlv.c{background:light-dark(#fde6e1,#4a2421);color:light-dark(#c0452c,#ff9f8a)}
+.mends{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute);margin-bottom:6px}
+.mbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mbar i{height:12px;border-radius:6px;background:light-dark(#ffffffcc,#00000033);border:1px solid var(--edge)}
+.mbar i.on{background:var(--main);border-color:var(--main)}.mbar i.cur{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--main)}
+.mg small{display:block;margin-top:12px;font-size:13px;color:var(--mute)}
+.mcombo,.mcp{margin:12px 0 0;background:var(--tint);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.8}
+.folder.fwide{grid-column:1/-1;min-height:150px}
+.msum{border:1px solid light-dark(#f6d3de,#5e3343);background:light-dark(#fff7f9,#2a1a20);border-radius:18px;padding:24px 24px 18px;margin:0 0 26px}
+.msum h4{margin:0 0 12px;font:800 18px "Gothic A1"}
+.msrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.msrow span{background:var(--tint);border:1px solid var(--edge);color:var(--deep);border-radius:999px;padding:5px 12px;font-size:14.5px}
+.msum p{margin:0;font-size:16px;line-height:1.8}
+@media(max-width:600px){.mgs{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1 class="brandh"><span class="l1">화상영어는</span><span class="l2">정선생 영어 교실</span></h1>
+</div></header>
+<main><div class="sheet">
+  <div class="prog"><div class="bar"><i id="pbar" style="width:0"></i></div><span id="ptxt">1 / 5</span></div>
+  <div id="view"></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="nav" id="nav">
+    <button type="button" id="prev">이전</button>
+    <button type="button" class="pri" id="next">진단 시작</button>
+  </div>
+</div></main>
+
+<script>
+{
+// p:0 = "예"이면 왼쪽(A) 성향, p:1 = "예"이면 오른쪽(B) 성향. {N는}{N가}{N의}{N} 은 아이 이름으로 바뀜
+const STYLES=[
+ {id:"fd",fname:"배우는 방식",LA:"맥락형",LB:"분석형",name:"장 의존성 · 장 독립성",A:"장 의존형",B:"장 독립형",desc:"아이는 어떤 환경에서, 어떤 방식으로 배울 때 편안해하나요?",title:"공부하는 환경과 방식",NA:"숲을 보는 아이",NB:"나무를 보는 아이",items:[
+  ["{N는} 주변이 시끄러우면 공부에 집중하기 어려워한다.",0],
+  ["{N는} 단어를 단어장으로 외우기보다 글이나 이야기 속에서 익히는 것을 더 좋아한다.",0],
+  ["{N는} 혼자 공부할 때보다 친구들과 함께 활동할 때 더 잘 배운다.",0],
+  ["{N는} 단어장을 만들어 정리하며 외우는 것을 편하게 여긴다.",1],
+  ["{N는} 문법 규칙을 하나하나 따져서 이해하려고 한다.",1]]},
+ {id:"ri",fname:"반응하는 속도",LA:"신중형",LB:"순발력형",name:"숙고성 · 충동성",A:"숙고형",B:"충동형",desc:"질문을 받거나 문제를 풀 때 아이는 어떻게 반응하나요?",title:"생각하고 반응하는 속도",NA:"생각이 깊은 신중파",NB:"말이 빠른 행동파",items:[
+  ["{N는} 대답하기 전에 충분히 생각하고, 확실할 때 말한다.",0],
+  ["{N는} 글을 빠르게 읽기보다 꼼꼼하게 천천히 읽는다.",0],
+  ["{N는} 떠오르는 생각을 바로 말로 표현하는 편이다.",1],
+  ["{N는} 글을 빠르게 훑어 읽고 전체 내용을 먼저 파악한다.",1],
+  ["{N는} 문제를 빨리 풀지만 실수로 틀리는 경우가 종종 있다.",1]]},
+ {id:"at",fname:"모르는 것을 대하는 태도",LA:"확인형",LB:"탐험형",name:"모호함에 대한 관용",A:"관용 낮은 형",B:"관용 높은 형",desc:"모르는 단어나 헷갈리는 규칙 앞에서 아이는 어떤가요?",title:"모르는 것을 만났을 때",NA:"꼼꼼한 확인파",NB:"열린 탐험가",items:[
+  ["{N는} 모르는 단어가 나오면 바로 찾아봐야 마음이 편해 보인다.",0],
+  ["{N는} 규칙에 예외가 있으면 혼란스러워하거나 답답해한다.",0],
+  ["{N는} 모르는 단어가 있어도 문맥으로 뜻을 짐작하며 계속 읽는다.",1],
+  ["{N는} apple, date처럼 같은 a가 다르게 발음되는 것도 자연스럽게 받아들인다.",1],
+  ["{N는} 완벽하게 이해하지 못해도 일단 시도해 본다.",1]]},
+ {id:"lr",fname:"생각하는 방식",LA:"논리형",LB:"감각형",name:"좌뇌 기능 · 우뇌 기능",A:"좌뇌형",B:"우뇌형",desc:"아이는 무엇을, 어떻게 기억하나요?",title:"기억하고 이해하는 방식",NA:"차근차근 논리파",NB:"한눈에 그림파",items:[
+  ["{N는} 새로 만난 친구 이야기를 할 때 친구의 이름이나 나이부터 말한다.",0],
+  ["{N는} 순서대로 차근차근 단계를 밟아 공부하는 것을 좋아한다.",0],
+  ["{N는} 새로 만난 친구 이야기를 할 때 '안경 쓴 애', '빨간 옷 입은 애'처럼 생김새부터 말한다.",1],
+  ["{N는} 그림·도표 같은 시각 자료가 있으면 훨씬 잘 기억한다.",1],
+  ["{N는} 세부 내용보다 전체 그림을 먼저 보려고 한다.",1]]}
+];
+// t=학습 성향, pro=장점, con=단점, dir=보완의 방향(y 유치부~초3, e 초4~초6, s 중1 이상)
+const FB={
+ fd:{A:{t:"{N는} 주변 환경과 맥락의 영향을 많이 받는 장 의존형이에요. 나무보다 숲을 보듯 전체 맥락을 중요하게 여기고, 혼자보다 함께 배울 때 힘을 내요.",
+   pro:["글 전체의 맥락 속에서 단어와 표현을 자연스럽게 익혀요","협동 학습을 좋아해 실제 의사소통과 말하기 활동에 유리해요","사람들과 어울리며 배우는 환경에서 의욕이 높아져요"],
+   con:["시끄럽거나 산만한 환경에서는 집중이 쉽게 흐트러져요","세부 규칙을 분석하는 문법 학습은 어렵게 느낄 수 있어요","단어장만으로 외우는 방식은 잘 맞지 않을 수 있어요"],
+   dir:{y:["이 나이대에는 장 의존성이 강한 것이 자연스러워요. 억지로 바꾸기보다 강점을 살려 주세요","영어 그림책·노래·챈트처럼 이야기와 흐름이 있는 자료로 단어를 접하게 해 주세요","엄마·아빠와 함께 읽고 역할 놀이를 하면 훨씬 잘 배워요","공부할 때는 TV를 끄고 조용한 자리를 만들어 주세요"],
+        e:["단어는 단어장만 외우기보다 지문·예문 속에서 함께 익히게 해 주세요","문법은 규칙을 표로 직접 정리해 보게 해서 세부(나무)를 보는 연습을 해 주세요","친구와 함께하는 스터디나 짝 활동에서 의욕이 높아져요","숙제할 때는 조용하고 정돈된 공간을 마련해 주세요"],
+        s:["독해에서는 글 전체 흐름을 잡는 강점을 살리되, 어법 문제는 규칙별 오답 노트로 보완하세요","단어는 지문 속 문장과 함께 정리하면 기억이 오래가요","스터디 그룹이나 토론 수업처럼 함께 배우는 환경이 잘 맞아요","시험 공부는 방해 요소가 적은 곳에서 하게 해 주세요"]}},
+  B:{t:"{N는} 주변 환경의 영향을 거의 받지 않는 장 독립형이에요. 숲보다 나무를 보듯 세부 항목에 주목하고, 스스로 분석하며 배우는 것을 좋아해요.",
+   pro:["주변이 시끄러워도 집중을 잘 유지해요","문장 규칙을 분석하고 이해하는 문법 학습에 유리해요","단어장을 만들어 체계적으로 정리하는 데 능숙해요"],
+   con:["세부에 집중하다 글 전체의 흐름이나 맥락을 놓칠 수 있어요","협동 학습보다 개별 학습을 선호해 대화 연습 기회가 적을 수 있어요","배운 것을 실제 의사소통에서 바로 쓰는 데 시간이 걸려요"],
+   dir:{y:["또래보다 혼자 집중하는 힘이 일찍 자란 편이에요","알파벳·파닉스 규칙을 하나씩 정리하는 활동을 좋아할 수 있어요","그림책을 함께 읽으며 '다음엔 어떻게 될까?' 이야기를 나눠 전체 흐름을 보는 연습을 해 주세요","또래와 어울리는 영어 놀이에도 참여하도록 격려해 주세요"],
+        e:["노트를 스스로 정리했을 때는 '규칙을 표로 나눠 정리해서 한눈에 보이네'처럼 잘한 점을 구체적으로 짚어 주세요","짧은 영어 동화나 리더스북으로 단어가 쓰인 맥락을 함께 보게 해 주세요","배운 문법으로 문장을 직접 말해 보는 연습이 필요해요","친구와 함께하는 말하기 활동에도 조금씩 참여하도록 격려해 주세요"],
+        s:["어법·어휘 문제에 강점이 있어요","빈칸·순서·흐름 문제는 글 전체 요지를 먼저 잡고 푸는 연습이 필요해요","영어 발표·토론 기회를 의식적으로 늘려 주세요","기사·원서를 읽으며 표현이 쓰인 맥락까지 정리하게 해 주세요"]}}},
+ ri:{A:{t:"{N는} 충분한 시간을 들여 생각한 뒤 결정하는 숙고형이에요. 시간은 걸리지만 논리적으로 사고해 신중하게 결론을 내려요.",
+   pro:["발음·어휘 등에서 정확성이 높고 오류가 적어요","생각을 논리적으로 표현해요","정독을 잘해 중요한 부분을 여러 번 읽고 메모하며 깊이 이해해요"],
+   con:["말을 시작하기까지 시간이 오래 걸려 유창성이 낮을 수 있어요","글을 빠르게 읽어 내는 것은 어려워해요","즉석에서 말해야 하는 상황에 부담을 느낄 수 있어요"],
+   dir:{y:["이 나이대는 보통 충동성이 두드러지는데, 차분한 편이에요","대답을 재촉하지 말고 충분히 기다려 주세요","소리 내어 따라 읽기·노래 부르기로 영어로 말하는 데 익숙해지게 해 주세요","짧게라도 말했다면 무엇을 잘했는지 구체적으로 말해 주세요"],
+        e:["훑어 읽기(skimming): 1분 안에 글의 주제만 찾아보는 연습을 해 주세요","말하기 전에 할 말을 한두 줄 메모해 두면 부담이 줄어요","정독하며 메모하는 강점은 그대로 살려 주세요","시간을 정해 두고 문제를 푸는 연습으로 속도를 키워 주세요"],
+        s:["독해 정확도가 강점이에요","훑어 읽기(skimming)로 지문의 요지를 먼저 잡는 연습을 하면 시간 관리에 도움이 돼요","모의고사는 실제 시험 시간에 맞춰 푸는 연습이 필요해요","말하기 수행평가는 메모 후 말하기로 준비 시간을 확보하세요"]}},
+  B:{t:"{N는} 빠르고 직관적으로 문제를 해결하고 결정하는 충동형이에요. 떠오르는 생각을 바로 말로 표현해요.",
+   pro:["의사소통이 빠르게 이루어져 유창성이 높아요","실수나 오류를 두려워하지 않고 말해요","글을 빠르게 읽고 전체 의미를 빨리 파악해요"],
+   con:["충분히 생각하기 전에 말을 시작해 실수와 오류가 잦아요","정확성이 낮을 수 있어요","빠르게 읽다가 중요한 세부 사항을 놓칠 수 있어요"],
+   dir:{y:["어린 학습자에게 흔하고 자연스러운 성향이에요. 실수를 두려워하지 않는 건 큰 장점이에요","말하기·노래·게임 활동에서 강점이 잘 드러나요","'숨은 단어 찾기' 같은 찾기 놀이로 꼼꼼함을 길러 주세요","틀려도 괜찮다고 해 주되, 한 번 더 보는 습관을 놀이처럼 연습해 주세요"],
+        e:["찾아 읽기(scanning): 글에서 날짜·이름·숫자·장소를 정확히 찾는 연습을 해 주세요","문제를 푼 뒤 10초 동안 다시 확인하는 습관을 만들어 주세요","망설이지 않고 말한 점은 '바로 영어로 대답했네'처럼 구체적으로 알아봐 주고, 쓰기에서 철자·문법은 따로 점검해 주세요"],
+        s:["빠른 풀이 속도는 장점이에요","찾아 읽기(scanning)로 세부 정보 문제의 근거를 지문에서 정확히 찾는 연습을 하세요","답을 고르기 전에 근거 문장에 밑줄 긋는 습관으로 실수를 줄이세요","시험 후 실수 유형을 정리하는 검토 루틴을 만들어 주세요"]}}},
+ at:{A:{t:"{N는} 모호함에 대한 관용이 낮은 편이에요. 모르는 것이 나오면 불편해하고, 정확하게 이해한 뒤에 넘어가고 싶어 해요.",
+   pro:["정확한 이해를 중시해 실수나 오류가 적어요","의미와 규칙을 꼼꼼하게 확인해요"],
+   con:["모르는 단어가 나오면 읽기를 멈추고 찾아봐야 해서 학습 속도가 느려져요","영어 철자·발음처럼 예외가 많은 부분에서 혼란을 겪을 수 있어요","지나친 완벽주의가 학습을 방해할 수 있어요"],
+   dir:{y:["이 나이대는 보통 모호함을 쉽게 받아들이는데, 꼼꼼한 편이에요","모르는 단어를 물어보면 '궁금한 걸 바로 물어봤구나' 하고 질문한 행동을 알아봐 준 뒤, '그림을 보고 맞혀 볼까?'로 추측하게 이끌어 주세요","다 몰라도 이야기를 즐길 수 있다는 경험을 쌓게 해 주세요"],
+        e:["모르는 단어는 표시만 하고 끝까지 먼저 읽은 뒤 찾아보게 해 주세요","문맥으로 뜻을 추측해 적고, 나중에 맞았는지 확인하는 연습을 해 주세요","'다 몰라도 괜찮아'라는 말로 불안을 낮춰 주세요"],
+        s:["모르는 어휘가 섞인 지문에서도 흐름을 잡는 연습이 시험 시간 관리에 꼭 필요해요","문맥 추론 문제를 꾸준히 풀며 추측에 익숙해지게 해 주세요","한 문제에 오래 머물지 않도록 시간 배분 전략을 세워 주세요"]}},
+  B:{t:"{N는} 모호함에 대한 관용이 높은 편이에요. 모르거나 불확실한 상황도 열린 마음으로 받아들이고 계속 나아가요.",
+   pro:["모르는 단어가 있어도 문맥으로 대략적인 의미를 유추하며 계속 읽어요","모호한 상황을 긍정적으로 받아들여 영어 학습을 꾸준히 이어 가요","언어 간 차이를 학습 과정의 일부로 자연스럽게 받아들여요"],
+   con:["관용이 지나치면 의미나 규칙을 정확히 이해하지 않고 넘어갈 수 있어요","대충 이해한 채로 굳어진 오류가 생길 수 있어요"],
+   dir:{y:["어린 학습자의 자연스러운 강점이에요","영어 그림책·영상·노래를 많이 접하게 해 주세요","새로 들은 단어를 집에서 한 번씩 같이 말해 보면 정확하게 익힐 수 있어요"],
+        e:["많이 읽고 듣는 강점은 그대로 살려 주세요","추측한 단어 중 몇 개는 사전으로 정확한 뜻을 확인하게 해 주세요","문법은 예문과 함께 규칙을 정확히 정리하는 시간을 가져 주세요"],
+        s:["많이 읽는 강점에 정확한 문법 확인을 더하면 내신에서도 실력이 드러나요","추측에 의존하다 함정 선택지에 걸리지 않도록 근거를 확인하는 습관을 길러 주세요","헷갈리는 어휘·어법은 따로 정리해 정확히 익히게 해 주세요"]}}},
+ lr:{A:{t:"{N는} 좌뇌 기능이 발달한 편이에요. 논리적·분석적으로 생각하고 정보를 순서대로 처리해요.",
+   pro:["단어·숫자 같은 언어 정보를 쉽게 처리하고 기억해요","부분에 집중하고 계획성 있게 일을 처리해요","규칙을 분석하는 학습에 강해요"],
+   con:["전체 그림이나 흐름을 먼저 파악하는 데 시간이 걸려요","직관적·감각적인 활동은 어색하게 느낄 수 있어요"],
+   dir:{y:["알파벳·파닉스처럼 순서가 있는 학습을 잘 따라와요","그림카드·노래·율동처럼 감각을 쓰는 활동도 함께 해 주세요","그림책 표지를 보고 내용을 상상해 보는 놀이로 전체를 보는 연습을 해 주세요"],
+        e:["문법을 단계별로 정리하는 강점을 살려 주세요","영어 영상·그림 자료도 함께 활용해 균형을 맞춰 주세요","글을 읽기 전 제목과 삽화로 내용을 먼저 예측해 보게 해 주세요"],
+        s:["구문 분석·문법 체계에 강해요","지문을 읽을 때 세부보다 요지를 먼저 잡는 연습으로 균형을 맞추세요","글의 구조를 도식으로 한눈에 정리해 보게 하세요"]}},
+  B:{t:"{N는} 우뇌 기능이 발달한 편이에요. 직관적·감각적으로 생각하고 여러 정보를 동시에 처리해요.",
+   pro:["그림 같은 시각 자료를 통해 정보를 쉽게 처리하고 기억해요","부분보다 전체를 먼저 보는 힘이 있어요","여러 정보를 동시에 처리해요"],
+   con:["세부 규칙을 순서대로 정리하는 학습은 어렵게 느낄 수 있어요","이름·숫자 같은 언어 정보 기억은 상대적으로 약할 수 있어요"],
+   dir:{y:["그림책·영상·노래로 배우는 영어가 잘 맞아요","단어는 그림카드와 함께 익히게 해 주세요","알파벳 순서·간단한 규칙은 노래나 게임으로 차근차근 익히게 해 주세요"],
+        e:["마인드맵으로 배운 내용을 정리하게 해 주세요","문법 규칙은 순서대로 표에 정리하는 연습을 함께 해 주세요","이름·숫자 같은 정보는 소리 내어 반복하며 외우게 해 주세요"],
+        s:["지문의 큰 흐름을 잘 잡아요","세부 구문과 어법은 단계별로 정리하는 노트로 보완하세요","문법을 도표·구조도로 시각화하면 이해가 빨라요"]}}}
+};
+// one=장점 한 줄, bal=균형 포인트, dir=학습 방향(y 유치부~초3, e 초4~초6, s 중1 이상)
+const FB2={
+ fd:{A:{one:"글 전체의 맥락을 읽는 힘이 있고, 함께 배울 때 말하기 실력이 쑥쑥 자라요.",
+   bal:"장 의존성과 장 독립성은 둘 중 하나로 나뉘는 것이 아니라 정도의 차이예요. {N는} 숲을 보는 힘이 강하니, 여기에 나무를 보는 힘(세부 규칙을 분석하는 힘)을 조금씩 더하면 균형이 잡혀요.",
+   dir:{y:["이 시기 아이들은 대부분 장 의존성이 강해요. 억지로 바꾸기보다 영어 그림책·노래·챈트처럼 이야기와 흐름이 있는 자료로 단어를 맥락 속에서 만나게 해 주세요.",
+        "함께할 때 더 잘 배우는 아이예요. 부모님과 그림책을 같이 읽거나, 인형으로 짧은 영어 역할 놀이를 하면 즐겁게 말하기를 익혀요.",
+        "나무 보기 연습: 그림책을 다 읽은 뒤 책에 나온 단어 2~3개만 골라 그림카드로 따로 짚어 보세요. 이야기 속 단어를 하나씩 떼어 보는 경험이 쌓여요.",
+        "주변 환경의 영향을 많이 받으니, 영어 시간에는 TV와 휴대폰을 끄고 조용한 자리를 정해 주세요."],
+      e:["단어는 단어장만 외우기보다 그 단어가 쓰인 지문·예문과 함께 익히게 해 주세요. 맥락을 통해 배우는 것이 이 아이에게 가장 효과적이에요.",
+        "나무 보기 연습: 문법은 배운 규칙을 표나 노트로 직접 정리해 보게 해 주세요. 처음엔 예문 하나에 규칙 하나씩, 작게 시작하면 부담이 적어요.",
+        "짝 활동·스터디처럼 친구와 함께 배우는 환경에서 의욕이 높아져요. 배운 표현을 친구나 가족에게 설명해 보게 하는 것도 좋아요.",
+        "숙제나 단어 암기처럼 집중이 필요한 공부는 조용하고 정돈된 공간에서 하게 해 주세요."],
+      s:["독해 지문의 흐름과 요지를 빨리 잡는 강점을 살려 주세요. 주제·요지·제목 문제에서 강점이 잘 드러나요.",
+        "나무 보기 연습: 어법 문제는 틀린 이유를 규칙별로 정리하는 오답 노트로 보완하세요. 규칙을 스스로 분석하는 습관이 내신 문법 점수를 받쳐 줘요.",
+        "단어는 따로 외우기보다 지문 속 문장과 함께 정리하면 훨씬 오래 기억해요.",
+        "스터디 그룹·토론 수업처럼 함께 배우는 환경이 잘 맞아요. 다만 시험 공부는 방해 요소가 적은 곳에서 하도록 공간을 나눠 주세요."]}},
+  B:{one:"주변에 흔들리지 않는 집중력과 규칙을 분석하는 힘이 있어 문법 학습에 강해요.",
+   bal:"장 의존성과 장 독립성은 정도의 차이예요. {N는} 나무를 보는 힘이 강하니, 여기에 숲을 보는 힘(글 전체의 맥락을 읽고 사람들과 영어로 소통하는 힘)을 더하면 균형이 잡혀요.",
+   dir:{y:["또래보다 장 독립성이 일찍 자란 편이에요. 알파벳·파닉스 규칙을 하나씩 정리하는 활동을 좋아할 수 있어요. '소리마다 규칙을 찾아냈네'처럼 아이가 해낸 과정을 구체적으로 말해 주세요.",
+        "숲 보기 연습: 그림책을 함께 읽으며 '다음엔 어떻게 될까?', '이 친구 기분은 어떨까?'처럼 이야기 전체를 생각해 보는 질문을 던져 주세요.",
+        "혼자 하는 활동을 편해하지만, 또래와 함께하는 영어 노래·게임에도 자연스럽게 참여하도록 격려해 주세요."],
+      e:["단어장·문법 노트를 스스로 정리하는 강점을 살려 주세요. 문장 규칙을 분석하는 문법 학습에 특히 유리해요.",
+        "숲 보기 연습: 짧은 영어 동화나 리더스북을 읽으며 단어가 실제로 어떤 장면에서 쓰였는지 함께 이야기해 주세요.",
+        "배운 문법은 문장으로 직접 말해 보는 연습이 필요해요. '오늘 배운 규칙으로 가족에게 영어 한 문장 말하기'를 해 보세요.",
+        "개별 학습을 선호하더라도 친구와 함께하는 말하기 활동에 조금씩 참여하면 실제 의사소통 능력이 함께 자라요."],
+      s:["어법·어휘 문제에 강점이 있어요. 문법을 체계적으로 정리하는 습관을 그대로 유지하세요.",
+        "숲 보기 연습: 빈칸·순서·흐름 문제는 세부보다 글 전체의 요지를 먼저 잡고 푸는 연습이 필요해요.",
+        "기사·원서를 읽을 때 표현이 어떤 맥락에서 쓰였는지까지 함께 정리하게 해 주세요.",
+        "영어 발표·토론 기회를 의식적으로 늘려, 분석한 지식을 실제 의사소통으로 연결해 주세요."]}}},
+ ri:{A:{one:"충분히 생각하고 답해서 발음·어휘의 정확성이 높고, 꼼꼼한 정독으로 깊이 이해해요.",
+   bal:"숙고형은 정확성(accuracy)이 높은 대신 유창성(fluency)이 낮을 수 있어요. {N의} 정확함은 지키면서, 조금 더 빠르고 자연스럽게 표현하는 경험을 더해 주면 균형이 잡혀요.",
+   dir:{y:["이 나이대는 보통 충동성이 두드러지는데, 차분히 생각하는 편이에요. 대답을 재촉하지 말고 충분히 기다려 주세요.",
+        "유창성 연습: 노래 따라 부르기, 챈트, 소리 내어 따라 읽기처럼 깊이 생각하지 않아도 입에서 영어가 나오는 활동을 자주 해 주세요.",
+        "짧게라도 영어로 말했다면 '오늘 배운 표현을 써 봤네'처럼 잘한 점을 구체적으로 짚어 주세요. 틀린 부분은 고치면 되는 다음 단계라는 경험이 말하기 속도를 키워요."],
+      e:["유창성 연습: 훑어 읽기(skimming) — 짧은 글을 1분 안에 읽고 '무엇에 관한 글인지' 한마디로 말해 보게 해 주세요. 숙고형의 유창성을 키우는 대표적인 활동이에요.",
+        "말하기 전에 할 말을 한두 줄 메모해 두면 부담이 줄고 말을 시작하기 쉬워져요.",
+        "정독하며 중요한 부분을 여러 번 읽고 메모하는 강점은 그대로 살려 주세요.",
+        "타이머를 맞춰 두고 문제를 푸는 연습으로, 신중함은 지키되 속도를 조금씩 키워 주세요."],
+      s:["정독을 통한 높은 독해 정확도는 큰 강점이에요.",
+        "유창성 연습: 훑어 읽기(skimming)로 지문의 요지를 먼저 빠르게 잡은 뒤 세부를 읽는 순서를 익히면 시험 시간 관리에 도움이 돼요.",
+        "모의고사는 실제 시험 시간에 맞춰 푸는 연습이 필요해요. 한 문제에 오래 머물지 않는 시간 배분 전략을 세워 주세요.",
+        "말하기 수행평가는 메모 후 말하기로 준비 시간을 확보하면 정확성과 자신감을 함께 지킬 수 있어요."]}},
+  B:{one:"떠오르는 생각을 바로 표현해 유창성이 높고, 실수를 두려워하지 않아요.",
+   bal:"충동형은 유창성(fluency)이 높은 대신 정확성(accuracy)이 낮을 수 있어요. {N의} 빠르고 거침없는 표현력은 살리면서, 세부를 한 번 더 확인하는 습관을 더해 주면 균형이 잡혀요.",
+   dir:{y:["어린 학습자에게 흔하고 자연스러운 성향이에요. 실수를 두려워하지 않는 것은 외국어 학습에서 큰 장점이에요.",
+        "말하기·노래·게임 활동에서 강점이 잘 드러나요. 영어로 말할 기회를 많이 주세요.",
+        "정확성 연습: 그림책 속 '숨은 단어 찾기'처럼 특정한 것을 찾는 놀이로 꼼꼼히 보는 힘을 길러 주세요.",
+        "틀려도 혼내지 말고, '한 번 더 볼까?' 하는 습관을 놀이처럼 연습해 주세요."],
+      e:["정확성 연습: 찾아 읽기(scanning) — 글에서 날짜·이름·숫자·장소 같은 정보를 정확히 찾아 표시하는 연습을 해 주세요. 충동형의 정확성을 키우는 대표적인 활동이에요.",
+        "문제를 푼 뒤 10초 동안 다시 확인하는 습관을 만들어 주세요.",
+        "망설이지 않고 말한 점은 '바로 영어로 대답했네'처럼 구체적으로 알아봐 주고, 쓰기에서 철자·문법은 따로 점검해 주세요.",
+        "글을 빠르게 읽고 전체 의미를 파악하는 힘이 있으니, 다 읽은 뒤 중요한 세부 내용을 한 번 더 짚어 보게 해 주세요."],
+      s:["빠른 풀이 속도와 거침없는 말하기는 강점이에요. 말하기·토론에서 그대로 살려 주세요.",
+        "정확성 연습: 찾아 읽기(scanning)로 세부 정보 문제의 근거를 지문에서 정확히 찾는 연습을 하세요.",
+        "답을 고르기 전에 근거 문장에 밑줄 긋는 습관을 들이면 실수가 크게 줄어요.",
+        "시험이 끝나면 실수 유형(조건 놓침, 시제, 수 일치 등)을 정리하는 검토 루틴을 만들어 주세요."]}}},
+ at:{A:{one:"정확한 이해를 중시해 실수와 오류가 적고, 의미와 규칙을 꼼꼼히 확인해요.",
+   bal:"모호함에 대한 관용이 너무 낮으면 학습 속도가 느려지고 완벽주의가 학습을 방해할 수 있어요. {N의} 꼼꼼함은 지키면서, '모르는 채로도 계속 가 보는' 경험을 조금씩 늘려 주면 균형이 잡혀요.",
+   dir:{y:["어린 학습자는 보통 모호함을 쉽게 받아들이는데, 꼼꼼한 편이에요. 모르는 단어를 물어볼 때는 '정확히 알고 싶어서 물어봤구나' 하고 그 태도를 먼저 알아봐 주세요.",
+        "추측 연습: 바로 알려 주기보다 '그림을 보고 맞혀 볼까?'처럼 그림과 이야기로 뜻을 짐작하게 이끌어 주세요.",
+        "다 알아듣지 못해도 영어 노래나 영상을 즐길 수 있다는 경험을 쌓아 주세요."],
+      e:["추측 연습: 모르는 단어는 바로 사전을 찾기보다 표시만 해 두고, 글을 끝까지 먼저 읽게 해 주세요.",
+        "표시한 단어의 뜻을 문맥으로 추측해 적고, 다 읽은 뒤 사전으로 맞았는지 확인하게 해 주세요. 정확성과 추측 능력을 함께 키울 수 있어요.",
+        "apple·date처럼 예외가 많은 발음·철자는 '영어는 원래 이런 언어'라고 알려 주고, 자주 나오는 것부터 하나씩 받아들이게 해 주세요.",
+        "'다 몰라도 괜찮아'라는 말로 불안을 낮춰 주세요."],
+      s:["정확한 이해를 중시하는 태도는 문법·어휘 학습의 든든한 바탕이에요.",
+        "추측 연습: 모르는 어휘가 섞인 지문에서도 흐름을 잡는 연습이 시험 시간 관리에 꼭 필요해요. 문맥 추론 문제를 꾸준히 풀게 해 주세요.",
+        "한 문제에 오래 머물지 않도록, 일단 표시하고 넘어간 뒤 돌아오는 시간 배분 전략을 세워 주세요.",
+        "완벽주의가 부담이 되지 않도록 목표를 '모두 이해하기'보다 '핵심 이해하기'로 잡게 도와주세요."]}},
+  B:{one:"모르는 것도 열린 마음으로 받아들여, 문맥으로 뜻을 짐작하며 꾸준히 배워 나가요.",
+   bal:"모호함에 대한 관용이 높으면 외국어 학습에 유리하지만, 지나치면 의미나 규칙을 정확히 이해하지 않고 넘어갈 수 있어요. {N의} 열린 태도는 살리면서, 핵심을 정확히 확인하는 습관을 더해 주면 균형이 잡혀요.",
+   dir:{y:["어린 학습자의 자연스러운 강점이에요. 이 시기 아이들은 모르는 것을 위협으로 느끼지 않고 쉽게 받아들여요.",
+        "영어 그림책·영상·노래를 많이 접하게 해 주세요.",
+        "정확성 연습: 새로 들은 단어를 집에서 한 번씩 같이 말해 보고, 그림카드로 뜻을 확인해 주세요."],
+      e:["많이 읽고 듣는 강점은 그대로 살려 주세요. 영어 원서·영상을 꾸준히 접하게 해 주세요.",
+        "정확성 연습: 추측하며 읽은 단어 중 3개는 사전으로 정확한 뜻을 확인하고 단어장에 적게 해 주세요.",
+        "문법은 예문과 함께 규칙을 정확히 정리하는 시간을 따로 가져 주세요. 대충 이해한 채로 굳어지는 오류를 막을 수 있어요."],
+      s:["많이 읽고 시도하는 태도는 큰 강점이에요. 여기에 정확한 문법 확인을 더하면 내신에서도 실력이 드러나요.",
+        "정확성 연습: 추측에 의존하다 함정 선택지에 걸리지 않도록, 답의 근거를 지문에서 확인하는 습관을 길러 주세요.",
+        "헷갈리는 어휘·어법은 따로 정리해 정확히 익히게 해 주세요."]}}},
+ lr:{A:{one:"논리적으로 생각하고 순서대로 정리하는 힘이 있어 단어·규칙을 잘 기억해요.",
+   bal:"효과적인 언어 학습에는 좌뇌와 우뇌의 균형 있는 사용이 중요해요. {N의} 논리적·분석적인 힘은 살리면서, 그림·이미지와 전체 흐름을 먼저 보는 경험을 더해 주면 균형이 잡혀요.",
+   dir:{y:["알파벳·파닉스처럼 순서가 있는 학습을 잘 따라와요.",
+        "우뇌 활동 더하기: 그림카드·노래·율동처럼 감각을 쓰는 활동도 함께 해 주세요.",
+        "그림책 표지를 보고 어떤 이야기일지 상상해 보는 놀이로 전체를 먼저 보는 연습을 해 주세요."],
+      e:["문법을 단계별로 정리하고 규칙을 찾는 강점을 살려 주세요.",
+        "우뇌 활동 더하기: 단어를 외울 때 관련 이미지를 떠올리거나 간단한 그림을 함께 그려 보게 해 주세요.",
+        "글을 읽기 전 제목과 삽화로 내용을 먼저 예측해 보게 해 주세요. 부분보다 전체를 먼저 보는 연습이 돼요."],
+      s:["구문 분석과 문법 체계를 단계적으로 쌓는 데 강해요.",
+        "우뇌 활동 더하기: 지문을 읽을 때 세부보다 요지를 먼저 잡는 연습으로 균형을 맞추세요.",
+        "글의 구조를 도식이나 마인드맵으로 한눈에 정리해 보면 전체 흐름을 보는 힘이 자라요."]}},
+  B:{one:"그림 같은 시각 자료로 쉽게 기억하고, 전체를 한눈에 보는 힘이 있어요.",
+   bal:"효과적인 언어 학습에는 좌뇌와 우뇌의 균형 있는 사용이 중요해요. {N의} 직관적·감각적인 힘은 살리면서, 규칙을 순서대로 정리하는 경험을 더해 주면 균형이 잡혀요.",
+   dir:{y:["그림책·영상·노래로 배우는 영어가 잘 맞아요. 단어는 그림카드와 함께 익히게 해 주세요.",
+        "좌뇌 활동 더하기: 알파벳 순서와 간단한 파닉스 규칙을 노래나 게임으로 차근차근 익히게 해 주세요.",
+        "이야기를 읽은 뒤 '처음에 무슨 일이 있었지? 그다음은?'처럼 순서대로 말해 보게 해 주세요."],
+      e:["마인드맵·그림으로 배운 내용을 정리하는 강점을 살려 주세요.",
+        "좌뇌 활동 더하기: 문법 규칙은 순서대로 표에 정리하는 연습을 함께 해 주세요.",
+        "이름·숫자 같은 정보는 소리 내어 반복하며 외우게 해 주세요.",
+        "읽은 글을 '첫째, 둘째, 셋째'로 요약해 보면 순서대로 정리하는 힘이 자라요."],
+      s:["지문의 큰 흐름과 요지를 잘 잡아요.",
+        "좌뇌 활동 더하기: 세부 구문과 어법은 단계별로 정리하는 노트로 보완하세요.",
+        "문법을 도표·구조도로 시각화해 정리하면 강점을 살리면서 규칙을 익힐 수 있어요."]}}}
+};
+for(const k in FB2)for(const p in FB2[k])Object.assign(FB[k][p],FB2[k][p]);
+const gradeText=g=>{const m=g.match(/^([초중고])(\d)$/);return m?({초:"초등학교 ",중:"중학교 ",고:"고등학교 "}[m[1]]+m[2]+"학년"):g};
+// real = 현실적으로 나타날 수 있는 학습상의 손해 (y 유치부~초3, e 초4~초6, s 중1 이상)
+const FB3={
+ fd:{A:{y:["알파벳·파닉스 규칙을 따로 떼어 익히는 단계에서 흥미를 잃기 쉬워요","주변이 소란하면 수업 내용을 쉽게 놓쳐요"],
+        e:["이야기 흐름은 잘 이해하지만, 문법 규칙을 묻는 문제에서는 자주 틀릴 수 있어요","단어만 따로 외워 보는 단어 시험에서 실력보다 점수가 낮게 나오기 쉬워요","친구들과 함께할 때는 잘하다가 혼자 숙제할 때 집중이 흐트러져요"],
+        s:["독해 주제·요지 문제는 잘 맞히지만 어법 문제에서 꾸준히 감점될 수 있어요","단어만 따로 외우는 방식이 맞지 않아 어휘 시험이나 서술형 철자에서 손해를 볼 수 있어요","시끄러운 환경에서 시험 공부를 하면 공부한 시간에 비해 효과가 떨어져요"]},
+     B:{y:["규칙에 집중하다 보니 그림책 이야기를 즐기며 듣는 활동은 지루해할 수 있어요","또래와 함께하는 영어 놀이에 잘 끼지 않아 말할 기회가 줄어들 수 있어요"],
+        e:["문법·단어 시험 점수는 좋은데, 막상 영어로 말하거나 쓰라고 하면 문장이 잘 나오지 않을 수 있어요","글을 꼼꼼히 분석하다가 글 전체의 주제를 묻는 문제에서 오히려 틀릴 수 있어요"],
+        s:["어법 문제는 강하지만 빈칸 추론·순서 배열처럼 글의 흐름을 읽는 고난도 문제에서 막히기 쉬워요","말하기·발표 수행평가에서 아는 만큼 점수가 나오지 않을 수 있어요"]}},
+ ri:{A:{y:["알고 있어도 확실하지 않으면 대답하지 않아서, 실력보다 덜 아는 것처럼 보일 수 있어요","말하기 활동에서 기회를 다른 친구에게 자주 넘겨요"],
+        e:["꼼꼼하게 읽느라 시간이 부족해 뒤쪽 문제를 다 풀지 못하는 경우가 생길 수 있어요","수업 중 말하기 활동에서 생각하는 사이에 기회가 지나가 버려요"],
+        s:["정확도는 높지만 시간이 부족해 마지막 지문을 놓치는 일이 생기기 쉬워요","즉석 말하기·토론 수행평가에서 아는 내용보다 낮은 점수를 받을 수 있어요"]},
+     B:{y:["듣자마자 답해서 질문을 끝까지 듣지 않고 엉뚱한 답을 할 때가 있어요","따라 쓰기에서 철자를 빠뜨리는 실수가 잦을 수 있어요"],
+        e:["다 아는 문제인데 문제를 끝까지 읽지 않아 틀리는 '아는데 틀리는' 실수가 반복될 수 있어요","말은 유창하지만 쓰기에서 철자·시제·복수형 오류가 많이 나와요"],
+        s:["'옳지 않은 것', '모두 고르시오' 같은 조건을 놓쳐 쉬운 문제에서 감점될 수 있어요","빠르게 풀고 검토하지 않아 실력보다 점수가 낮게 나오기 쉬워요","서술형에서 작은 문법 오류로 부분 점수가 깎일 수 있어요"]}},
+ at:{A:{y:["모르는 단어 하나 때문에 이야기 전체를 즐기지 못하고 멈출 수 있어요","다 알아듣지 못하면 영어 영상이나 노래를 싫어하게 될 수 있어요"],
+        e:["모르는 단어마다 멈춰서 읽는 속도가 느리고, 숙제에 시간이 오래 걸려요","예외가 많은 철자·발음에서 쉽게 지치고 영어를 어렵게 느낄 수 있어요"],
+        s:["모르는 단어가 나오는 지문에서 막혀 시간을 많이 쓰고, 뒤 문제를 놓칠 수 있어요","완벽하게 알 때까지 넘어가지 못해 공부량에 비해 진도가 느려요"]},
+     B:{y:["대충 알아들은 단어를 틀린 뜻으로 기억하고 있을 수 있어요","발음을 흘려들어 비슷한 소리를 헷갈리기 쉬워요"],
+        e:["수업은 잘 알아듣는데 시험 점수가 기대보다 낮게 나올 수 있어요. 이해가 '대충 맞는' 수준에서 멈추기 때문이에요","뜻을 짐작으로만 아는 단어가 많아, 단어 시험이나 정확한 뜻을 묻는 문제에서 틀리기 쉬워요"],
+        s:["이해력은 좋은데 득점으로 이어지는 완성도가 부족해, 어법·세부 정보 문제에서 점수를 잃기 쉬워요","그럴듯한 함정 선택지를 근거 확인 없이 골라 틀릴 수 있어요","서술형·영작에서 철자·수 일치·시제 같은 작은 오류가 쌓여 감점돼요"]}},
+ lr:{A:{y:["그림·율동 같은 감각 활동을 어색해해 참여가 줄 수 있어요","이야기의 전체 흐름보다 단어 하나하나에 머무를 수 있어요"],
+        e:["규칙 문제는 잘 풀지만 글 전체의 분위기나 주제를 묻는 문제에서 틀릴 수 있어요","규칙으로 설명되지 않는 관용 표현이나 예외를 받아들이기 어려워해요"],
+        s:["구문 분석에 시간을 너무 써서 긴 지문의 요지를 놓치거나 시간이 부족해질 수 있어요","심경·분위기 추론 문제에서 감이 잘 오지 않을 수 있어요"]},
+     B:{y:["알파벳 순서나 파닉스 규칙처럼 차례대로 익혀야 하는 단계에서 헷갈려해요","그림이 없는 자료에는 금방 흥미를 잃을 수 있어요"],
+        e:["흐름은 잘 잡지만 문법 규칙을 순서대로 정리하지 못해 같은 문법 실수를 반복할 수 있어요","철자·숫자 같은 세부 정보를 정확히 기억하지 못해 감점될 수 있어요"],
+        s:["요지 문제는 잘 맞히지만 어법·구문 문제에서 점수를 잃기 쉬워요","서술형에서 내용은 맞는데 문장 구조가 정확하지 않아 감점될 수 있어요"]}}
+};
+for(const k in FB3)for(const p in FB3[k])FB[k][p].real=FB3[k][p];
+// 종합: 정확성 쪽 극 (fd 분석형 B, ri 신중형 A, at 확인형 A, lr 논리형 A)
+const ACC={fd:"B",ri:"A",at:"A",lr:"A"};
+const OVER=[
+ {n:"자유로운 탐험가형",one:"거침없이 표현하고 도전하는 아이. 마무리를 정확하게 하는 힘을 키워 주세요.",
+  t:"{N는} 네 가지 영역 모두에서 유창성 쪽 성향을 보였어요. 실수를 두려워하지 않고 많이 시도해서 말하기와 의사소통에 강해요. 다만 이해한 내용을 정확하게 마무리하는 힘이 부족하면 시험 점수가 실력보다 낮게 나올 수 있어요."},
+ {n:"유창성 우세형",one:"자신 있게 표현하는 아이. 정확하게 다듬는 습관을 더하면 점수까지 따라와요.",
+  t:"{N는} 네 가지 중 세 가지에서 유창성 쪽 성향을 보였어요. 맥락을 읽고 자신 있게 표현하는 힘이 강점이에요. 여기에 정확하게 확인하고 다듬는 습관을 더하면 이해한 만큼 점수로 이어져요."},
+ {n:"균형형",one:"정확성과 유창성을 고루 갖춘 아이. 상황에 맞게 두 힘을 골라 쓰도록 도와주세요.",
+  t:"{N는} 정확성 쪽과 유창성 쪽 성향을 절반씩 가지고 있어요. 학습 유형 이론에서 이상적으로 보는 균형에 가까운 모습이에요. 과제와 상황에 따라 알맞은 힘을 골라 쓸 수 있도록 도와주세요."},
+ {n:"정확성 우세형",one:"기본기가 탄탄한 아이. 조금 더 과감하게 표현하면 균형이 완성돼요.",
+  t:"{N는} 네 가지 중 세 가지에서 정확성 쪽 성향을 보였어요. 정확하게 이해하고 다듬는 힘이 강점이에요. 여기에 빠르고 자연스럽게 표현하는 경험을 조금 더 하면 균형이 잡혀요."},
+ {n:"꼼꼼한 장인형",one:"정확하고 탄탄하게 배우는 아이. 이제 자신 있게 표현하는 힘을 더할 차례예요.",
+  t:"{N는} 네 가지 영역 모두에서 정확성 쪽 성향을 보였어요. 꼼꼼하게 분석하고 신중하게 답하기 때문에 오류가 적고 문법·어법에 강해요. 다만 즉석에서 표현해야 하는 말하기나 시간이 정해진 시험에서는 아는 만큼 실력이 드러나지 않을 수 있어요."}
+];
+const REC={
+ acc:{y:["노래·챈트로 깊이 생각하지 않아도 입에서 영어가 나오는 경험을 자주 만들어 주세요","대답을 재촉하지 말고 기다려 주세요. 짧게라도 말했다면 '생각한 걸 끝까지 말해 봤구나'처럼 시도한 행동을 구체적으로 알아봐 주세요","다 알아듣지 못해도 즐길 수 있는 그림책·영상을 함께 보세요"],
+      e:["훑어 읽기(skimming): 1분 안에 글의 주제를 잡는 연습으로 읽기 속도 키우기","타이머를 맞춰 두고 문제를 풀며 신중함은 지키되 속도 올리기","배운 표현으로 가족에게 영어 한 문장 말하기"],
+      s:["지문의 요지를 먼저 잡고 세부를 읽는 순서 익히기","실제 시험 시간에 맞춘 모의고사 연습과 시간 배분 전략 세우기","말하기·발표 수행평가는 메모 후 말하기로 자신감 확보하기"]},
+ bal:{y:["그림책·노래로 즐겁게 접하면서, 단어 2~3개는 그림카드로 정확히 짚어 주세요","말할 기회와 '한 번 더 보기' 습관을 놀이처럼 함께 연습해 주세요","지금처럼 다양한 활동을 고루 경험하게 해 주세요"],
+      e:["읽기는 끝까지 추측하며 읽고, 핵심 단어는 사전으로 확인하기","문법은 표로 정리하고, 배운 규칙으로 직접 말해 보기","과제에 따라 꼼꼼함과 속도를 골라 쓰는 연습하기"],
+      s:["요지 파악과 근거 확인을 함께 하는 독해 습관 유지하기","어법은 오답 노트로, 말하기는 발표·토론으로 균형 있게 챙기기","시험에서는 시간 배분, 서술형에서는 검토 루틴 지키기"]},
+ flu:{y:["많이 듣고 말하는 지금의 강점은 그대로 살려 주세요","'숨은 단어 찾기' 같은 놀이로 꼼꼼히 보는 힘을 길러 주세요","새로 배운 단어는 그림카드로 정확한 뜻을 한 번 더 확인해 주세요"],
+      e:["찾아 읽기(scanning): 날짜·이름·숫자·장소를 정확히 찾는 연습","문제를 푼 뒤 10초 동안 다시 확인하는 습관 만들기","추측한 단어 중 3개는 사전으로 확인해 단어장에 적기"],
+      s:["답을 고르기 전 근거 문장에 밑줄 긋기","'옳지 않은 것' 같은 문제 조건에 표시하는 습관 들이기","시험 후 실수 유형을 정리하는 검토 루틴과 어법 오답 노트 만들기"]}
+};
+const combos=pp=>{const c=[];
+ if(pp.fd==="B"&&pp.lr==="B")c.push(["분석형 + 감각형","{N는} 세부를 분석하는 힘과 전체를 한눈에 보는 힘을 함께 가지고 있어요. 흔하지 않은 조합으로, 두 가지 방식을 모두 활용할 수 있다는 장점이 있어요. 문법은 분석적으로, 내용 정리는 그림·마인드맵으로 하면 두 힘을 모두 살릴 수 있어요."]);
+ if(pp.fd==="A"&&pp.lr==="A")c.push(["맥락형 + 논리형","{N는} 글 전체의 맥락을 읽는 힘과 차근차근 정리하는 힘을 함께 가지고 있어요. 흔하지 않은 조합으로, 두 가지 방식을 모두 활용할 수 있다는 장점이 있어요. 이야기 속에서 배운 표현을 순서대로 정리해 보게 하면 효과가 좋아요."]);
+ if(pp.ri==="B"&&pp.at==="A")c.push(["순발력형 + 확인형","{N는} 빨리 답하고 싶어 하면서도, 모르는 것이 나오면 불편해하는 편이에요. 급하게 풀다가 모르는 문제에서 멈춰 버리면 시간과 점수를 함께 잃을 수 있어요. '모르는 문제는 표시하고 넘어갔다가 마지막에 다시 보기' 규칙을 정해 주세요."]);
+ if(pp.ri==="A"&&pp.at==="B")c.push(["신중형 + 탐험형","{N는} 모르는 것은 편하게 받아들이지만, 말은 신중하게 하는 편이에요. 이해는 빠른데 표현은 느릴 수 있어요. 이해한 내용을 짧게라도 바로 말해 보는 기회를 의식적으로 늘려 주세요."]);
+ return c};
+const GRADES=["유치부","초1","초2","초3","초4","초5","초6","중1","중2","중3","고1","고2","고3","성인"];
+const BAND={y:"유치부~초3",e:"초4~초6",s:"중학생 이상"};
+const band=g=>/^(중|고|성)/.test(g)?"s":/^초[4-6]/.test(g)?"e":"y";
+const EXTRA=[
+ {id:"student",q:"정선생 화상영어 수강생인가요?",o:[["Y","예"],["N","아니오"]]},
+ {id:"blog",q:"정선생 화상영어 네이버 블로그를 방문한 적이 있나요?",o:[["Y","예"],["N","아니오"]]},
+ {id:"via",q:"정선생 화상영어 네이버 블로그를 통해서 이 테스트를 알게 되었나요?",o:[["Y","예"],["N","아니오 — 그냥 링크를 받았다"]]}];
+const EXTRA_TXT={Y:"예",N:"아니오"};
+// 구글 시트 Apps Script 웹 앱 주소 (배포 후 받은 주소를 따옴표 안에 붙여 넣으세요)
+const SHEET_URL="https://script.google.com/macros/s/AKfycbz1fCExBYZFAZWwuF68zL4NxDhcGd1aETpoRQcl8uBBMgUNf-Yh-l8fvBumwiHqlQaE/exec";
+// 마음 상태(정의적 요인): 유형이 아니라 수준으로 보여 줌. 점수 = "예" 개수(0~3)
+const MIND=[
+ {id:"an",name:"긴장도",sub:"불안감",L:"편안함",R:"긴장이 큼",
+  items:["{N는} 영어 시험이나 발표를 앞두면 많이 긴장하거나 걱정한다.",
+         "{N는} 틀릴까 봐 영어로 대답하기를 망설인다.",
+         "{N는} 영어 공부가 어려우면 쉽게 속상해하거나 포기하며 짜증이 많아진다."],
+  lv:n=>n<=1?"low":n===2?"mid":"high",
+  fb:{low:{lab:"편안한 편",t:"{N는} 영어를 배울 때 비교적 편안한 마음을 가지고 있어요. 실수에 대한 두려움이 적어서 수업에 부담 없이 참여할 수 있어요.",
+       tips:["지금의 편안한 마음은 큰 힘이에요. 영어 시간이 즐거운 시간으로 이어지도록 지켜 주세요.",
+             "적절한 수준의 긴장은 오히려 집중력을 높여 학습에 도움이 돼요. 작은 목표나 기한을 함께 정해 적당한 긴장감을 만들어 주는 것도 좋아요."]},
+      mid:{lab:"적당한 긴장",t:"{N는} 평소에는 괜찮다가도 시험이나 발표처럼 중요한 순간에는 긴장하는 편이에요. 적절한 수준의 긴장은 집중력을 높여 학습 성과에 도움이 되는 '촉진적 불안감'이 될 수 있어요.",
+       tips:["시험·발표 전에는 미리 연습해 보는 시간을 가져 긴장이 지나치게 커지지 않게 해 주세요.",
+             "긴장한 모습을 보이면 '떨리는 건 열심히 준비했다는 뜻이야'처럼 긴장을 자연스러운 감정으로 받아들이게 도와주세요."]},
+      high:{lab:"긴장이 큰 편",t:"{N는} 실수에 대한 두려움 때문에 긴장과 걱정이 큰 편이에요. 불안감이 지나치면 학습 의욕이 떨어지고 학습 성과에도 영향을 줄 수 있어요(쇠퇴적 불안감). 특히 아이들은 감정을 조절하는 힘이 아직 자라는 중이라 세심한 도움이 필요해요.",
+       tips:["실수해도 괜찮은 열린 분위기를 만들어 주세요. 틀린 답에 바로 정답을 알려 주기보다 '어디까지 생각했어?' 하고 과정을 먼저 물어봐 주세요.",
+             "결과보다 시도를 알아봐 주세요. '틀릴 수도 있는데 끝까지 말해 봤네'처럼 용기 낸 행동을 구체적으로 짚어 주세요.",
+             "시험·발표 전에는 집에서 미리 소리 내어 연습하거나 녹음해 보며 익숙한 상황을 만들어 주세요.",
+             "다른 아이와 비교하는 말은 피하고, 지난번의 모습과 비교해 자란 점을 이야기해 주세요."]}}},
+ {id:"se",name:"자신감",sub:"자아존중심",L:"낮음",R:"높음",
+  items:["{N는} '나는 영어를 잘할 수 있어'라고 말하거나 그렇게 믿는 편이다.",
+         "{N는} 틀리는 것을 두려워하지 않고, 틀려도 적극적인 자세를 유지한다.",
+         "{N는} 쉬운 것보다는 새롭거나 어려운 영어 활동을 더 재밌어한다."],
+  lv:n=>n>=3?"high":n===2?"mid":"low",
+  fb:{high:{lab:"자신감이 높은 편",t:"{N는} 자신을 긍정적으로 바라보는 편이에요. 과제에 두려움 없이 임하고, 실수나 실패도 배움의 과정으로 받아들이며 꾸준히 노력할 수 있어요. 수업에도 적극적으로 참여할 가능성이 높아요.",
+       tips:["지금의 단단한 자신감은 큰 자산이에요. 점수보다 노력한 과정을 알아봐 주며 그대로 지켜 주세요.",
+             "자신감이 있는 만큼, 조금 더 어려운 과제에 도전할 기회를 주면 의욕이 더 커져요.",
+             "자신감이 앞서 확인을 건너뛰지 않도록, 스스로 점검하는 습관도 함께 길러 주세요."]},
+      mid:{lab:"보통",t:"{N는} 평소에는 자신감이 있지만, 어렵거나 낯선 상황에서는 흔들릴 때가 있어요.",
+       tips:["잘한 점을 구체적으로 짚어 주는 긍정적인 피드백으로 '나는 할 수 있다'는 경험을 쌓아 주세요.",
+             "조금만 노력하면 해낼 수 있는 작은 목표를 정하고, 해냈을 때 그 과정을 함께 돌아봐 주세요."]},
+      low:{lab:"자신감이 낮은 편",t:"{N는} 자신에 대한 평가가 낮은 편이에요. 그래서 실수나 실패를 두려워하고 학습 의욕이 떨어질 수 있어요. 자아존중심은 부모·교사·또래와의 관계 속에서 자라기 때문에, 주변 어른의 말 한마디가 큰 힘이 돼요.",
+       tips:["칭찬과 긍정적인 피드백으로 {N가} 자신을 긍정적으로 평가할 수 있게 도와주세요. 무조건적인 칭찬보다 '오늘은 모르는 단어를 스스로 찾아봤네'처럼 구체적인 행동을 짚어 주세요.",
+             "실수나 실패를 학습의 과정으로 받아들일 수 있는 열린 분위기를 만들어 주세요.",
+             "쉬운 과제부터 시작해 '해냈다'는 작은 성공 경험을 자주 만들어 주세요.",
+             "배운 단어 수나 읽은 책을 기록해 두고, 지난달과 비교해 자란 모습을 함께 확인해 주세요."]}}}
+];
+const mScore=m=>m.items.reduce((t,_,i)=>t+(st.a[m.id+i]==="Y"?1:0),0);
+const mState=()=>MIND.map(m=>{const s=mScore(m),l=m.lv(s);return{m,s,l,f:m.fb[l]}});
+const mGood=x=>x.m.id==="an"?(x.l==="low"?"g":x.l==="mid"?"m":"c"):(x.l==="high"?"g":x.l==="mid"?"m":"c");
+const mCombo=ms=>{const a=ms[0].l,e=ms[1].l;
+ if(a==="high"&&e==="low")return"긴장이 크고 자신감이 낮으면, 아이는 자신을 지키려는 마음(자기방어심)이 커져 새로운 시도를 피할 수 있어요. 지금은 결과보다 '시도한 것' 자체를 알아봐 주는 것이 가장 중요해요.";
+ if(a==="low"&&e==="high")return"{N는} 편안한 마음과 높은 자신감을 함께 가지고 있어요. 자기방어심이 낮아서 새롭고 낯선 외국어를 배울 때 큰 장점이 돼요.";
+ if(a==="high"&&e==="high")return"{N는} 자신감은 높은데 긴장도 큰 편이에요. 잘하고 싶은 마음이 커서 생기는 긴장일 수 있어요. '완벽하지 않아도 괜찮다'는 말로 부담을 덜어 주세요.";
+ return""};
+const STEPS=["info",...STYLES.map(d=>d.id),"mind","result"];
+const blank=()=>({step:0,info:{name:"",grade:""},a:{},x:{},agree:false,sent:false});
+let st=blank();
+try{const sv=JSON.parse(localStorage.getItem("lv-child")||"null");if(sv&&sv.a&&sv.info)st=Object.assign(st,sv);st.x=st.x||{}}catch(e){}
+const save=()=>{try{localStorage.setItem("lv-child",JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const view=$("view"),err=$("err");
+// 받침 있는 이름은 '이'를 붙여 부르기 (지민 → 지민이는, 서아 → 서아는)
+const nameBase=()=>{const n=st.info.name||"아이",c=n.charCodeAt(n.length-1);return(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?n+"이":n};
+const fill=t=>{const b=esc(nameBase());return t.replace(/\{N는\}/g,b+"는").replace(/\{N가\}/g,b+"가").replace(/\{N의\}/g,b+"의").replace(/\{N\}/g,b)};
+const sScore=d=>d.items.reduce((t,it,i)=>t+((st.a[d.id+i]==="Y")===!!it[1]?1:0),0);
+const pole=s=>s<=2?"A":"B";
+const strength=s=>(s<=1||s>=4)?"뚜렷한":"약간의";
+
+const yn=(key,n,text)=>`<div class="q" id="q-${key}"><p><b>${n}</b>${fill(text)}</p><div class="lk" role="radiogroup">${[["Y","예"],["N","아니오"]].map(([v,l])=>`<label><input type="radio" name="${key}" value="${v}" ${st.a[key]===v?"checked":""}><span><em>${l}</em></span></label>`).join("")}</div></div>`;
+
+function render(){
+  const k=STEPS[st.step];err.textContent="";
+  $("pbar").style.width=(st.step/(STEPS.length-1)*100)+"%";
+  $("ptxt").textContent=k==="result"?"완료":(st.step+1)+" / "+(STEPS.length-1);
+  $("prev").style.visibility=st.step===0?"hidden":"visible";
+  $("nav").style.display=k==="result"?"none":"flex";
+  $("next").textContent=k==="info"?"진단 시작":k==="mind"?"결과 보기":"다음";
+  if(k==="info")view.innerHTML=`<section class="sec"><h2>자녀의 학습 성향을 알려 드립니다</h2>
+   <div class="intro">
+   <p class="big">평소 아이의 모습을 떠올리며 가볍게 답해 주세요.</p>
+   <ul class="facts"><li><b>26문항</b><span>예 / 아니오</span></li><li><b>3~4분</b><span>소요 시간</span></li><li><b>정답 없음</b><span>있는 그대로</span></li></ul>
+   <p>아이마다 편하게 배우는 방식이 달라요.</p>
+   <p>결과에서 <b>우리 아이의 학습 유형</b>과 <b>장점·단점</b>, <b>집에서 도와줄 방법</b>을 학년에 맞춰 알려 드려요.</p></div>
+   <label class="f" for="nm">자녀 이름 <span style="font-weight:400;color:var(--mute)">(성을 빼고 적어 주세요. 예: 지민)</span></label><input type="text" id="nm" value="${esc(st.info.name)}" autocomplete="off">
+   <label class="f" for="gr">학년</label><select id="gr" style="max-width:320px">${["",...GRADES].map(g=>`<option ${g===st.info.grade?"selected":""} value="${g}">${g||"선택하세요"}</option>`).join("")}</select>
+   <p class="agnote">저장된 내용은 외부에 공개되지 않으며, 마케팅·홍보에 활용되지 않고 결과 피드백에만 활용됩니다.</p>
+   <div class="opt"><p class="opth">궁금해서 하는 겁니다. ^^<br class="mbr"> 안 해도 괜찮아요.</p>
+   ${EXTRA.map(x=>`<div class="q"><p>${x.q}</p><div class="lk" role="radiogroup">${x.o.map(([v,l])=>`<label><input type="radio" name="x-${x.id}" value="${v}" ${st.x[x.id]===v?"checked":""}><span><em>${l}</em></span></label>`).join("")}</div></div>`).join("")}
+   <button type="button" id="xclr" class="link">선택 지우기</button></div></section>`;
+  else if(k==="mind")view.innerHTML=`<section class="sec"><span class="chip">5 / 5</span><h2>영어를 배울 때의 마음</h2><p class="lead">영어 앞에서 아이는 얼마나 편안하고, 스스로를 얼마나 믿고 있나요?</p>
+   ${MIND.flatMap((m,mi)=>m.items.map((t,i)=>yn(m.id+i,20+mi*3+i+1,t))).join("")}</section>`;
+  else if(k==="result")renderResult();
+  else{const di=STEPS.indexOf(k)-1,d=STYLES[di];
+   view.innerHTML=`<section class="sec"><span class="chip">${di+1} / 5</span><h2>${d.title}</h2><p class="lead">${d.desc}</p>
+   ${d.items.map((it,i)=>yn(d.id+i,di*5+i+1,it[0])).join("")}</section>`}
+}
+
+function collect(){
+  const k=STEPS[st.step];
+  if(k==="info"){st.info={name:$("nm").value.trim(),grade:$("gr").value};
+    if(!st.info.name){err.textContent="자녀 이름을 입력해 주세요.";$("nm").focus();return false}
+    if(!st.info.grade){err.textContent="학년을 선택해 주세요. 학년에 맞춰 피드백을 드려요.";$("gr").focus();return false}return true}
+  const qs=[...view.querySelectorAll(".q")],miss=qs.filter(q=>!q.querySelector("input:checked"));
+  qs.forEach(q=>q.classList.toggle("miss",miss.includes(q)));
+  if(miss.length){err.textContent=`아직 답하지 않은 문항이 ${miss.length}개 있어요.`;miss[0].scrollIntoView({block:"center",behavior:"smooth"});return false}
+  return true;
+}
+
+view.addEventListener("change",e=>{const t=e.target;if(t.type!=="radio")return;if(t.name.startsWith("x-")){st.x[t.name.slice(2)]=t.value;save();return}st.a[t.name]=t.value;t.closest(".q")?.classList.remove("miss");save()});
+view.addEventListener("click",e=>{if(e.target.id!=="xclr")return;st.x={};view.querySelectorAll('input[name^="x-"]').forEach(i=>i.checked=false);save()});
+$("next").addEventListener("click",()=>{if(!collect())return;st.step++;save();render();window.scrollTo({top:0,behavior:"smooth"})});
+$("prev").addEventListener("click",()=>{if(STEPS[st.step]==="info")collect();st.step--;save();render();window.scrollTo({top:0})});
+
+let rp=0,fp=-1;
+function sendResult(){
+  if(st.sent||!SHEET_URL)return;
+  const ss=STYLES.map(d=>{const s=sScore(d),p=pole(s);return{d,s,p}});
+  const accN=ss.filter(x=>ACC[x.d.id]===x.p).length;
+  const ex=id=>{const x=EXTRA.find(e=>e.id===id),v=st.x[id];return v?x.o.find(o=>o[0]===v)[1]:""};
+  const payload={name:st.info.name,grade:st.info.grade,band:BAND[band(st.info.grade)],
+    answers:STYLES.flatMap(d=>d.items.map((_,i)=>st.a[d.id+i]==="Y"?"예":"아니오")),
+    scores:ss.map(x=>x.s),types:ss.map(x=>x.d["L"+x.p]),accN,overall:OVER[accN].n,
+    student:ex("student"),blog:ex("blog"),via:ex("via"),
+    mind:mState().map(x=>x.s),mindLv:mState().map(x=>x.f.lab),mindAns:MIND.flatMap(m=>m.items.map((_,i)=>st.a[m.id+i]==="Y"?"예":"아니오"))};
+  try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).catch(()=>{});st.sent=true;save()}catch(e){}
+}
+function renderResult(){
+  sendResult();
+  const ss=STYLES.map(d=>{const s=sScore(d),p=pole(s);return{d,s,p,f:FB[d.id][p]}});
+  const bd=band(st.info.grade),nb=esc(nameBase());
+  const nick=x=>x.d["N"+x.p];const lab=x=>x.d["L"+x.p];
+  const li=a=>a.map(x=>`<li>${fill(x)}</li>`).join("");
+  const TABS=["결과 해석","성향","학습 방향","추천 요약"];
+  const ms=mState(),mc=mCombo(ms);
+  const mGauge=x=>`<div class="mg" data-c="${x.m.id}"><div class="mgh"><b>${x.m.name}</b><span class="mlv ${mGood(x)}">${x.f.lab}</span></div>
+    <div class="mends"><span>${x.m.L}</span><span>${x.m.R}</span></div>
+    <div class="mbar">${[0,1,2].map(i=>`<i class="${i<x.s?"on":""}"></i>`).join("")}</div>
+    <small>3문항 중 ${x.s}개 "예"</small></div>`;
+  const nickAt=i=>i<4?nick(ss[i]):"마음 돌보기";
+  const head=`<div class="rhead"><div><small>${esc(st.info.grade)} · ${new Date().toLocaleDateString("ko-KR")}</small>
+   <h2 class="type">${nb}의 학습 유형</h2><div class="chips">${ss.map(x=>`<span data-c="${x.d.id}">${nick(x)}</span>`).join("")}</div></div></div>`;
+  const p0=`${head}<div class="spec">${ss.map(x=>`<div class="sp" data-c="${x.d.id}"><h4>${x.d.fname}</h4>
+     <div class="ends"><span class="${x.p==="A"?"on":""}">${x.d.LA}</span><span class="${x.p==="B"?"on":""}">${x.d.LB}</span></div>
+     <div class="trk" role="img" aria-label="5문항 중 ${x.s}개가 ${x.d.LB} 쪽"><b></b><i style="left:${6+x.s*17.6}%"></i></div>
+     <div class="verdict">${strength(x.s)} <b>${lab(x)}</b> · <span class="nk">${nick(x)}</span> · 5문항 중 ${x.p==="A"?5-x.s:x.s}개가 ${lab(x)} 쪽 응답</div></div>`).join("")}</div>
+   <p class="note">학습 유형은 좋고 나쁨이 아니라 정도의 차이예요. 대부분의 사람은 두 성향을 모두 가지고 있어서, '약간의' 성향이라면 상황에 따라 양쪽을 모두 활용할 수 있어요.</p>
+   <section class="mindsec"><h3>영어를 배울 때의 마음</h3><p class="lead">긴장도와 자신감은 유형이 아니라 지금의 마음 상태예요. 긴장은 적당할 때, 자신감은 높을 때 배움에 힘이 돼요.</p>
+    <div class="mgs">${ms.map(mGauge).join("")}</div></section>`;
+  const p1=`<h2 class="ph">${nb}의 학습 성향</h2><p class="lead">유형별로 ${nb}의 특징과 장점·단점을 살펴봐요.</p>
+   ${ss.map(x=>`<article class="card" data-c="${x.d.id}">
+     <h3><span>${nick(x)}</span></h3><p class="sub"><b>${lab(x)}</b> · ${x.d.fname} · ${strength(x.s)} 성향</p>
+     <div class="tend"><h5>학습 성향</h5><p>${fill(x.f.t)}</p></div>
+     <div class="pc"><div class="pro"><h5>장점</h5><ul>${li(x.f.pro)}</ul></div><div class="con"><h5>단점</h5><ul>${li(x.f.con)}</ul></div></div>
+   </article>`).join("")}
+   <article class="card" data-c="mn"><h3><span>영어를 배울 때의 마음</span></h3><p class="sub">긴장도 · 자신감</p>
+    ${ms.map(x=>`<div class="tend"><h5>${x.m.name} <span class="mlv ${mGood(x)}">${x.f.lab}</span></h5><p>${fill(x.f.t)}</p></div>`).join("")}
+    ${mc?`<p class="mcombo">${fill(mc)}</p>`:""}</article>`;
+  const p2=fp<0?`<h2 class="ph">우리 아이 학습 방향</h2><p class="lead">현재 <b>${esc(gradeText(st.info.grade))}</b>인 ${nb}에게 도움이 될 학습 방향입니다.</p>
+   <div class="balnote"><b>모든 아이에게는 저마다 빛나는 강점이 있어요</b><p>학습 유형에는 좋고 나쁨이 없어요. 지금 ${nb}가 가진 강점은 그대로 지켜 주시고, 반대쪽의 힘을 조금씩 더해 주세요.</p><p>가장 이상적인 학습은 <strong>균형</strong>이에요. 작은 변화가 하나씩 쌓이면 ${nb}는 훨씬 더 즐겁고 단단하게 영어를 배워 갈 거예요.</p></div>
+   <p class="fguide">아래 폴더를 하나씩 눌러 ${nb}에게 맞는 학습 방향을 자세히 확인해 보세요.</p>
+   <div class="folders">${ss.map((x,i)=>`<button type="button" class="folder" data-c="${x.d.id}" data-fp="${i}"><small>${lab(x)}</small><b>${nick(x)}</b><em><span>자세히 보기</span><span>›</span></em></button>`).join("")}
+    <button type="button" class="folder fwide" data-c="mn" data-fp="4"><small>긴장도 · 자신감</small><b>마음 돌보기</b><em><span>자세히 보기</span><span>›</span></em></button></div>`
+  :fp===4?`<button type="button" class="ghost back" data-fp="-1">‹ 폴더로 돌아가기</button>
+   <article class="card fcard" data-c="mn">
+     <p class="fsub">긴장도 · 자신감 · ${esc(gradeText(st.info.grade))} ${nb}의 마음 돌보기</p>
+     <h3><span>마음 돌보기</span></h3>
+     <p class="one"><b>왜 중요할까요?</b> 지나친 긴장과 낮은 자신감은 실력이 있어도 배움을 가로막아요. 마음이 편안하고 스스로를 믿을 때 아이는 실수를 두려워하지 않고 도전해요.</p>
+     ${ms.map(x=>`<div class="tend"><h5>${x.m.name} <span class="mlv ${mGood(x)}">${x.f.lab}</span></h5><p>${fill(x.f.t)}</p></div>
+     <div class="dir"><h5>이렇게 도와주세요</h5><ul>${li(x.f.tips)}</ul></div>`).join("")}
+     ${mc?`<div class="real"><h5>두 가지를 함께 보면</h5><p class="mcp">${fill(mc)}</p></div>`:""}
+     <div class="fnav"><span class="fcount">5 / 5</span><div class="fbtns"><button type="button" class="fb1" data-fp="3"><small>이전</small>‹ ${nick(ss[3])}</button><button type="button" class="fb2 fbsum" data-rp="3"><small>다 봤어요!</small>추천 요약 보기 ›</button></div></div>
+   </article>`
+  :(x=>`<button type="button" class="ghost back" data-fp="-1">‹ 폴더로 돌아가기</button>
+   <article class="card fcard" data-c="${x.d.id}">
+     <p class="fsub">${lab(x)} · ${esc(gradeText(st.info.grade))} ${nb}의 학습 방향</p>
+     <h3><span>${nick(x)}</span></h3><p class="one"><b>장점</b> ${fill(x.f.one)}</p>
+     <div class="tend"><h5>균형 포인트</h5><p>${fill(x.f.bal)}</p></div>
+     <div class="real"><h5>이런 모습이 나타날 수 있어요</h5><p class="rnote">${strength(x.s)==="뚜렷한"?`${nb}는 이 성향이 <b>뚜렷한 편</b>이라 아래 모습이 자주 보일 수 있어요. 특히 신경 써 주세요.`:`${nb}는 이 성향이 <b>약간 있는 편</b>이라 아래 모습이 가끔 나타날 수 있어요.`}</p><ul>${li(x.f.real[bd])}</ul></div>
+     <div class="dir"><h5>학습 방향 <span class="bdt">${BAND[bd]} 맞춤</span></h5><ul>${li(x.f.dir[bd])}</ul></div>
+     <div class="fnav"><span class="fcount">${fp+1} / 5</span><div class="fbtns">${fp>0?`<button type="button" class="fb1" data-fp="${fp-1}"><small>이전</small>‹ ${nick(ss[fp-1])}</button>`:`<button type="button" class="fb1" data-fp="-1"><small>처음으로</small>‹ 폴더 목록</button>`}<button type="button" class="fb2" data-fp="${fp+1}"><small>다음</small>${nickAt(fp+1)} ›</button></div></div>
+   </article>`)(ss[fp]);
+  const p2x=`<p class="capnote">이 결과 화면은 나중에 다시 열어 보기 어려울 수 있어요. 필요하시면 지금 화면을 캡처해 두세요.</p><p style="text-align:center;margin-top:24px"><button type="button" id="reset" class="link2">처음부터 다시 하기</button></p>`;
+  const pp={};ss.forEach(x=>pp[x.d.id]=x.p);
+  const accN=ss.filter(x=>ACC[x.d.id]===x.p).length,ov=OVER[accN],grp=accN>=3?"acc":accN===2?"bal":"flu";
+  const ageNote=bd==="y"?(accN<=1?"유치부~초3 아이들은 원래 유창성 쪽 성향이 강한 시기예요. 지금의 모습은 자연스러운 것이니 걱정하지 않으셔도 돼요.":accN>=3?`이 나이대 아이들은 보통 유창성 쪽 성향이 강한데, ${nb}는 또래보다 차분하고 꼼꼼한 편이에요.`:""):"";
+  const cb=combos(pp);
+  const p3=`<h2 class="ph">추천 요약</h2><p class="lead">네 가지 성향을 종합해 ${nb}에게 꼭 맞는 방향을 정리했어요.</p>
+   <section class="ovcard"><small>${nb}의 종합 학습 유형</small><h3>${ov.n}</h3><p class="ovone">${ov.one}</p>
+    <div class="axis"><div class="axl"><span>정확성</span><span>균형</span><span>유창성</span></div>
+     <div class="axt"><i style="left:${6+(4-accN)*22}%"></i></div>
+     <div class="axs">${ss.map(x=>`<span data-c="${x.d.id}" class="${ACC[x.d.id]===x.p?"a":"f"}">${lab(x)}</span>`).join("")}</div></div>
+    <p class="ovt">${fill(ov.t)}</p>${ageNote?`<p class="age">${ageNote}</p>`:""}</section>
+   <div class="axinfo"><div><b>정확성</b> 꼼꼼하게 분석하고 확인해서 오류 없이 정확하게 배우는 힘<small>분석형 · 신중형 · 확인형 · 논리형</small></div><div><b>유창성</b> 맥락을 읽고 자신 있게 시도해서 자연스럽게 표현하는 힘<small>맥락형 · 순발력형 · 탐험형 · 감각형</small></div></div>
+   ${cb.length?`<section class="cbox"><h4>${nb}에게서 눈여겨볼 조합</h4>${cb.map(c=>`<div><b>${c[0]}</b><p>${fill(c[1])}</p></div>`).join("")}</section>`:""}
+   <section class="msum"><h4>${nb}의 마음 상태</h4><div class="msrow">${ms.map(x=>`<span data-c="${x.m.id}">${x.m.name} · <b>${x.f.lab}</b></span>`).join("")}</div>
+    <p>${ms[0].l==="high"||ms[1].l==="low"?`학습 방법보다 먼저 <b>마음을 편안하게 해 주는 것</b>이 우선이에요. 마음이 편안해야 학습 방향도 제대로 힘을 발휘해요. 자세한 방법은 '학습 방향'의 '마음 돌보기' 폴더를 확인해 주세요.`:`영어를 배울 때의 마음이 안정적인 편이에요. 지금처럼 실수해도 괜찮은 분위기를 지켜 주시면 학습 방향이 더 큰 힘을 발휘해요.`}</p></section>
+   <section class="recbox"><h4>${esc(gradeText(st.info.grade))} ${nb}를 위한 핵심 추천 3가지</h4><ol>${REC[grp][bd].map(r=>`<li>${r}</li>`).join("")}</ol></section>
+   <section class="praise"><h4>칭찬은 구체적으로, 실수는 성장의 재료로</h4>
+    <p>무조건 "잘했어!"라고 하기보다 <b>무엇을 잘했는지 구체적으로</b> 말해 주세요. 아이가 들인 노력과 쓴 방법을 짚어 주면, ${nb}는 다음에도 그 방법을 스스로 다시 꺼내 써요.</p>
+    <div class="pex"><div><small>이렇게 말하기보다</small><s>"와, 잘했다! 천재네!"</s></div><div><small>이렇게 말해 주세요</small><b>"모르는 단어를 앞뒤 문장으로 추측해 봤구나. 그 방법 좋다."</b></div></div>
+    <div class="pex"><div><small>이렇게 말하기보다</small><s>"100점이네, 최고야!"</s></div><div><small>이렇게 말해 주세요</small><b>"지난번에 틀린 문법을 다시 정리하더니 이번엔 맞혔네."</b></div></div>
+    <p>다만 <b>칭찬을 받기 위해 공부하는 아이</b>가 되지 않도록 조심해 주세요. 칭찬이 목표가 되면 틀릴 것 같은 문제는 피하고, 자신 있는 것만 하려고 해요.</p>
+    <p>틀린 문제와 아직 잘 못하는 부분은 <b>성장의 바탕</b>이에요. "어디서 헷갈렸는지 찾았네. 이제 이건 네 것이 되겠다."처럼, 실수를 발견하고 고쳐 가는 과정 자체가 의미 있다는 것을 ${nb}가 직접 경험하게 해 주세요.</p>
+   </section>`;
+  const pages=[p0,p1,p2,p3+p2x];
+  view.innerHTML=`<section>
+   <nav class="rtabs" role="tablist">${TABS.map((t,i)=>`<button type="button" role="tab" data-rp="${i}" aria-selected="${i===rp}" class="${i===rp?"on":""}">${t}</button>`).join("")}</nav>
+   <div class="rpage">${pages[rp]}</div>
+   <div class="nav rnav"${rp===2?" hidden":""}>${rp>0?`<button type="button" class="ghost" data-rp="${rp-1}">‹ ${TABS[rp-1]}</button>`:"<span></span>"}${rp<3?`<button type="button" class="pri" data-rp="${rp+1}">${TABS[rp+1]} 보기 ›</button>`:""}</div>
+  </section>`;
+  view.querySelectorAll("[data-rp]").forEach(b=>b.addEventListener("click",()=>{rp=+b.dataset.rp;fp=-1;renderResult();window.scrollTo({top:0,behavior:"smooth"})}));
+  view.querySelectorAll("[data-fp]").forEach(b=>b.addEventListener("click",()=>{fp=+b.dataset.fp;renderResult();window.scrollTo({top:0,behavior:"smooth"})}));
+  $("reset")?.addEventListener("click",()=>{rp=0;fp=-1;st=blank();save();render();window.scrollTo({top:0,behavior:"smooth"})});
+}
+render();
+}
+</script>
+</body>
+</html>
