@@ -320,6 +320,56 @@ main{margin-top:-40px}
 .msrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.msrow span{background:var(--tint);border:1px solid var(--edge);color:var(--deep);border-radius:999px;padding:5px 12px;font-size:14.5px}
 .msum p{margin:0;font-size:16px;line-height:1.8}
 @media(max-width:600px){.mgs{grid-template-columns:minmax(0,1fr)}}
+.fguide{display:block!important;text-align:center;background:var(--band);color:#fff;border-radius:18px;padding:20px 18px;margin:6px 0 30px!important}
+.fguide b{display:block;font:800 clamp(24px,4.4vw,32px)/1.25 "Gothic A1";color:#ffd36b;margin-bottom:8px}
+.fguide b::after{content:" ↓";color:#fff}
+.fguide span{display:block;font-size:15.5px;font-weight:500;opacity:.9;line-height:1.6}
+.balnote.after{margin:44px 0 10px}
+.intro .big{margin-bottom:6px!important;color:var(--band)}
+.intro .bigsub{margin:0 0 14px!important;font-size:15px!important;color:var(--mute)}
+.intro .big{color:light-dark(#d93a26,#ff8a73)!important}
+.facts b{color:light-dark(#e3a074,#f2c3a2)!important}
+.intro .big{font-size:21px!important}
+@media(max-width:480px){.intro .big{font-size:19.5px!important}}
+.ih span{display:block;margin-top:8px;font-size:clamp(17px,2.6vw,21px);font-weight:600;line-height:1.45;color:var(--mute)}
+.rnav{flex-direction:column;align-items:stretch!important;gap:10px!important}
+.nexthint{margin:0;text-align:center;font-weight:700;font-size:15.5px;color:light-dark(#d93a26,#ff8a73)}
+.nextbig{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding:16px 20px!important;font-size:19px!important;font-weight:800!important;border-radius:18px!important;animation:blink 1.4s ease-in-out infinite}
+.nextbig small{font-size:13px;font-weight:500;opacity:.8}
+.rnav .ghost{align-self:center}
+@keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(255,122,26,.0);background:var(--band)}50%{box-shadow:0 0 0 8px rgba(255,122,26,.28);background:#3546a0}}
+@media(prefers-reduced-motion:reduce){.nextbig{animation:none}}
+.fguide{background:var(--bg)!important;color:var(--ink)!important;border:3px solid var(--band)}
+.fguide b{color:var(--band)!important}
+.fguide b::after{color:light-dark(#d93a26,#ff8a73)!important}
+.fguide span{color:var(--mute);opacity:1!important}
+.rtabs button{display:flex!important;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.tn{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font:800 12.5px/1 "Gothic A1";background:var(--bg);color:var(--mute);border:1.5px solid var(--line)}
+.rtabs button.on .tn{background:#ffd36b;color:#23306b;border-color:#ffd36b}
+@media(max-width:480px){.rtabs button{flex-direction:column;gap:4px;padding:9px 2px!important;font-size:12.5px!important}.tn{width:20px;height:20px;font-size:11.5px}}
+.nextbig{background:var(--bg)!important;color:var(--band)!important;border:3px solid var(--band)!important;box-shadow:none;animation:blink2 1.4s ease-in-out infinite!important}
+.nextbig small{color:var(--mute);opacity:1!important}
+@keyframes blink2{0%,100%{border-color:var(--band);box-shadow:0 0 0 0 rgba(255,122,26,0)}50%{border-color:#ff7a1a;box-shadow:0 0 0 7px rgba(255,122,26,.18)}}
+@media(prefers-reduced-motion:reduce){.nextbig{animation:none!important}}
+@media(max-width:480px){.nexthint{font-size:13.5px;letter-spacing:-.02em}}
+.nextbig{position:relative}
+.clk{position:absolute;right:18px;top:50%;width:58px;height:58px;margin-top:-29px;border-radius:50%;background:#ff7a1a;color:#fff;display:grid;place-items:center;font:800 12.5px/1 "Gothic A1";letter-spacing:.06em;box-shadow:0 4px 10px -4px rgba(255,122,26,.7);animation:clkp 1.4s ease-in-out infinite}
+@keyframes clkp{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@media(max-width:480px){.clk{width:48px;height:48px;margin-top:-24px;right:12px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.clk{animation:none}}
+.nexthint{color:#ff7a1a!important}
+.fbtns .fb2{position:relative;padding-left:72px!important;border:2px solid #ff7a1a!important;animation:blink3 1.4s ease-in-out infinite}
+.clk.sm{right:auto;left:12px;width:46px;height:46px;margin-top:-23px;font-size:10.5px}
+@keyframes blink3{0%,100%{box-shadow:0 0 0 0 rgba(255,122,26,0)}50%{box-shadow:0 0 0 5px rgba(255,122,26,.2)}}
+@media(max-width:480px){.fbtns .fb2{padding-left:58px!important}.clk.sm{width:38px;height:38px;margin-top:-19px;left:9px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.fbtns .fb2{animation:none}}
+@media(max-width:600px){.fbtns{grid-template-columns:minmax(0,1fr)!important}.fbtns .fb2{order:-1;min-height:72px}.fbtns .fb1{min-height:52px;padding:10px 14px!important}}
+.nexthint{text-shadow:1px 1px 0 rgba(0,0,0,.35),0 2px 4px rgba(0,0,0,.18)}
+.nexthint{text-shadow:none!important;align-self:center;border:2px solid #ff7a1a;border-radius:999px;padding:8px 18px;background:var(--bg)}
+@media(max-width:480px){.nexthint{font-size:12.5px!important;padding:7px 12px;white-space:nowrap}}
+.nexthint{border:0!important;padding:0!important;background:none!important}
+.nexthint{color:light-dark(#d9600d,#ff9a52)!important}
+.nexthint{color:light-dark(#b84f08,#ffa766)!important}
 </style>
 </head>
 <body>
@@ -659,9 +709,9 @@ function render(){
   $("prev").style.visibility=st.step===0?"hidden":"visible";
   $("nav").style.display=k==="result"?"none":"flex";
   $("next").textContent=k==="info"?"진단 시작":k==="mind"?"결과 보기":"다음";
-  if(k==="info")view.innerHTML=`<section class="sec"><h2>자녀의 학습 성향을 알려 드립니다</h2>
+  if(k==="info")view.innerHTML=`<section class="sec"><h2 class="ih" style="margin-bottom:20px">학부모님이 직접! 답을 해 주시면<span>학습 방향 지도에 도움이 되는 결과물을 볼 수 있습니다.</span></h2>
    <div class="intro">
-   <p class="big">평소 아이의 모습을 떠올리며 가볍게 답해 주세요.</p>
+   <p class="big">자녀의 영어 학습 성향을 알려 드립니다</p><p class="bigsub">평소 아이의 모습을 떠올리며 가볍게 답해 주시면 돼요. 아이가 직접 답하면 결과가 정확하지 않을 수 있어요.</p>
    <ul class="facts"><li><b>26문항</b><span>예 / 아니오</span></li><li><b>3~4분</b><span>소요 시간</span></li><li><b>정답 없음</b><span>있는 그대로</span></li></ul>
    <p>아이마다 편하게 배우는 방식이 달라요.</p>
    <p>결과에서 <b>우리 아이의 학습 유형</b>과 <b>장점·단점</b>, <b>집에서 도와줄 방법</b>을 학년에 맞춰 알려 드려요.</p></div>
@@ -740,10 +790,10 @@ function renderResult(){
     ${ms.map(x=>`<div class="tend"><h5>${x.m.name} <span class="mlv ${mGood(x)}">${x.f.lab}</span></h5><p>${fill(x.f.t)}</p></div>`).join("")}
     ${mc?`<p class="mcombo">${fill(mc)}</p>`:""}</article>`;
   const p2=fp<0?`<h2 class="ph">우리 아이 학습 방향</h2><p class="lead">현재 <b>${esc(gradeText(st.info.grade))}</b>인 ${nb}에게 도움이 될 학습 방향입니다.</p>
-   <div class="balnote"><b>모든 아이에게는 저마다 빛나는 강점이 있어요</b><p>학습 유형에는 좋고 나쁨이 없어요. 지금 ${nb}가 가진 강점은 그대로 지켜 주시고, 반대쪽의 힘을 조금씩 더해 주세요.</p><p>가장 이상적인 학습은 <strong>균형</strong>이에요. 작은 변화가 하나씩 쌓이면 ${nb}는 훨씬 더 즐겁고 단단하게 영어를 배워 갈 거예요.</p></div>
-   <p class="fguide">아래 폴더를 하나씩 눌러 ${nb}에게 맞는 학습 방향을 자세히 확인해 보세요.</p>
+   <div class="fguide"><b>폴더를 클릭해 주세요!</b><span>폴더마다 ${nb}에게 맞는 학습 방향이 들어 있어요. 하나씩 눌러 확인해 보세요.</span></div>
    <div class="folders">${ss.map((x,i)=>`<button type="button" class="folder" data-c="${x.d.id}" data-fp="${i}"><small>${lab(x)}</small><b>${nick(x)}</b><em><span>자세히 보기</span><span>›</span></em></button>`).join("")}
-    <button type="button" class="folder fwide" data-c="mn" data-fp="4"><small>긴장도 · 자신감</small><b>마음 돌보기</b><em><span>자세히 보기</span><span>›</span></em></button></div>`
+    <button type="button" class="folder fwide" data-c="mn" data-fp="4"><small>긴장도 · 자신감</small><b>마음 돌보기</b><em><span>자세히 보기</span><span>›</span></em></button></div>
+   <div class="balnote after"><b>모든 아이에게는 저마다 빛나는 강점이 있어요</b><p>학습 유형에는 좋고 나쁨이 없어요. 지금 ${nb}가 가진 강점은 그대로 지켜 주시고, 반대쪽의 힘을 조금씩 더해 주세요.</p><p>가장 이상적인 학습은 <strong>균형</strong>이에요. 작은 변화가 하나씩 쌓이면 ${nb}는 훨씬 더 즐겁고 단단하게 영어를 배워 갈 거예요.</p></div>`
   :fp===4?`<button type="button" class="ghost back" data-fp="-1">‹ 폴더로 돌아가기</button>
    <article class="card fcard" data-c="mn">
      <p class="fsub">긴장도 · 자신감 · ${esc(gradeText(st.info.grade))} ${nb}의 마음 돌보기</p>
@@ -752,7 +802,7 @@ function renderResult(){
      ${ms.map(x=>`<div class="tend"><h5>${x.m.name} <span class="mlv ${mGood(x)}">${x.f.lab}</span></h5><p>${fill(x.f.t)}</p></div>
      <div class="dir"><h5>이렇게 도와주세요</h5><ul>${li(x.f.tips)}</ul></div>`).join("")}
      ${mc?`<div class="real"><h5>두 가지를 함께 보면</h5><p class="mcp">${fill(mc)}</p></div>`:""}
-     <div class="fnav"><span class="fcount">5 / 5</span><div class="fbtns"><button type="button" class="fb1" data-fp="3"><small>이전</small>‹ ${nick(ss[3])}</button><button type="button" class="fb2 fbsum" data-rp="3"><small>다 봤어요!</small>추천 요약 보기 ›</button></div></div>
+     <div class="fnav"><span class="fcount">5 / 5</span><div class="fbtns"><button type="button" class="fb1" data-fp="3"><small>이전</small>‹ ${nick(ss[3])}</button><button type="button" class="fb2 fbsum" data-rp="3"><small>다 봤어요!</small>추천 요약 보기 ›<span class="clk sm" aria-hidden="true">CLICK</span></button></div></div>
    </article>`
   :(x=>`<button type="button" class="ghost back" data-fp="-1">‹ 폴더로 돌아가기</button>
    <article class="card fcard" data-c="${x.d.id}">
@@ -761,9 +811,9 @@ function renderResult(){
      <div class="tend"><h5>균형 포인트</h5><p>${fill(x.f.bal)}</p></div>
      <div class="real"><h5>이런 모습이 나타날 수 있어요</h5><p class="rnote">${strength(x.s)==="뚜렷한"?`${nb}는 이 성향이 <b>뚜렷한 편</b>이라 아래 모습이 자주 보일 수 있어요. 특히 신경 써 주세요.`:`${nb}는 이 성향이 <b>약간 있는 편</b>이라 아래 모습이 가끔 나타날 수 있어요.`}</p><ul>${li(x.f.real[bd])}</ul></div>
      <div class="dir"><h5>학습 방향 <span class="bdt">${BAND[bd]} 맞춤</span></h5><ul>${li(x.f.dir[bd])}</ul></div>
-     <div class="fnav"><span class="fcount">${fp+1} / 5</span><div class="fbtns">${fp>0?`<button type="button" class="fb1" data-fp="${fp-1}"><small>이전</small>‹ ${nick(ss[fp-1])}</button>`:`<button type="button" class="fb1" data-fp="-1"><small>처음으로</small>‹ 폴더 목록</button>`}<button type="button" class="fb2" data-fp="${fp+1}"><small>다음</small>${nickAt(fp+1)} ›</button></div></div>
+     <div class="fnav"><span class="fcount">${fp+1} / 5</span><div class="fbtns">${fp>0?`<button type="button" class="fb1" data-fp="${fp-1}"><small>이전</small>‹ ${nick(ss[fp-1])}</button>`:`<button type="button" class="fb1" data-fp="-1"><small>처음으로</small>‹ 폴더 목록</button>`}<button type="button" class="fb2" data-fp="${fp+1}"><small>다음</small>${nickAt(fp+1)} ›<span class="clk sm" aria-hidden="true">CLICK</span></button></div></div>
    </article>`)(ss[fp]);
-  const p2x=`<p class="capnote">이 결과 화면은 나중에 다시 열어 보기 어려울 수 있어요. 필요하시면 지금 화면을 캡처해 두세요.</p><p style="text-align:center;margin-top:24px"><button type="button" id="reset" class="link2">처음부터 다시 하기</button></p>`;
+  const p2x=`<p class="capnote">이 결과 화면은 나중에 다시 열어 보기 어려울 수 있어요.<br>필요하시면 지금 화면을 캡처해 두세요.</p><p style="text-align:center;margin-top:24px"><button type="button" id="reset" class="link2">처음부터 다시 하기</button></p>`;
   const pp={};ss.forEach(x=>pp[x.d.id]=x.p);
   const accN=ss.filter(x=>ACC[x.d.id]===x.p).length,ov=OVER[accN],grp=accN>=3?"acc":accN===2?"bal":"flu";
   const ageNote=bd==="y"?(accN<=1?"유치부~초3 아이들은 원래 유창성 쪽 성향이 강한 시기예요. 지금의 모습은 자연스러운 것이니 걱정하지 않으셔도 돼요.":accN>=3?`이 나이대 아이들은 보통 유창성 쪽 성향이 강한데, ${nb}는 또래보다 차분하고 꼼꼼한 편이에요.`:""):"";
@@ -788,9 +838,9 @@ function renderResult(){
    </section>`;
   const pages=[p0,p1,p2,p3+p2x];
   view.innerHTML=`<section>
-   <nav class="rtabs" role="tablist">${TABS.map((t,i)=>`<button type="button" role="tab" data-rp="${i}" aria-selected="${i===rp}" class="${i===rp?"on":""}">${t}</button>`).join("")}</nav>
+   <nav class="rtabs" role="tablist">${TABS.map((t,i)=>`<button type="button" role="tab" data-rp="${i}" aria-selected="${i===rp}" class="${i===rp?"on":""}"><i class="tn">${i+1}</i>${t}</button>`).join("")}</nav>
    <div class="rpage">${pages[rp]}</div>
-   <div class="nav rnav"${rp===2?" hidden":""}>${rp>0?`<button type="button" class="ghost" data-rp="${rp-1}">‹ ${TABS[rp-1]}</button>`:"<span></span>"}${rp<3?`<button type="button" class="pri" data-rp="${rp+1}">${TABS[rp+1]} 보기 ›</button>`:""}</div>
+   <div class="nav rnav"${rp===2?" hidden":""}>${rp<3?`<p class="nexthint">아직 끝나지 않았어요! 다음 페이지도 확인해 주세요.</p><button type="button" class="pri nextbig" data-rp="${rp+1}"><small>다음 페이지</small>${TABS[rp+1]} 보기 ›<span class="clk" aria-hidden="true">CLICK</span></button>`:""}${rp>0?`<button type="button" class="ghost" data-rp="${rp-1}">‹ ${TABS[rp-1]}</button>`:""}</div>
   </section>`;
   view.querySelectorAll("[data-rp]").forEach(b=>b.addEventListener("click",()=>{rp=+b.dataset.rp;fp=-1;renderResult();window.scrollTo({top:0,behavior:"smooth"})}));
   view.querySelectorAll("[data-fp]").forEach(b=>b.addEventListener("click",()=>{fp=+b.dataset.fp;renderResult();window.scrollTo({top:0,behavior:"smooth"})}));
